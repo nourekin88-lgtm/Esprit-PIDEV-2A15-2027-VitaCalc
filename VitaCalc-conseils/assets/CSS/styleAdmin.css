@@ -1,0 +1,68 @@
+.admin-side-nav { gap: 12px; }
+.admin-side-group { display: grid; gap: 3px; }
+.admin-side-group .nav-label { margin-bottom: 2px; }
+.admin-side-group .nav-link { padding-block: 8px; }
+
+.admin-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: clamp(18px, 3.4vw, 36px);
+    border: 1px solid #cce3d0;
+    border-radius: 17px;
+    background: linear-gradient(126deg, #fbfff9, #e1f2e3);
+}
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.admin-dashboard-recent { margin-top: 17px; align-items: start; }
+.admin-module {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fbfffb;
+    box-shadow: 0 3px 16px #21483508;
+}
+.admin-module-header { display: flex; align-items: center; gap: 11px; }
+.admin-module-header h2 { font: 500 clamp(1.08rem, 1.8vw, 1.48rem)/1.1 var(--display); }
+.admin-module-links { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.admin-module-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto 15px;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #dcebe0;
+    border-radius: 10px;
+    padding: 8px;
+    color: var(--pine);
+    background: #f0f7ef;
+}
+.admin-module-row:hover { background: #e4f2e6; border-color: #a5c8ad; }
+.admin-module-row .nav-symbol { display: grid; place-items: center; height: 34px; color: var(--green); }
+.admin-module-row > svg { grid-column: 4; }
+.admin-module-row strong { overflow-wrap: anywhere; }
+.admin-module-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.admin-module-note { color: var(--muted); font-size: .88rem; }
+.admin-dashboard-recent .recent-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 17px;
+    background: #f7faf6;
+    color: var(--pine);
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+}
+.admin-dashboard-recent time { white-space: nowrap; color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 1060px) and (min-width: 851px), (max-width: 660px) {
+    .admin-dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+}

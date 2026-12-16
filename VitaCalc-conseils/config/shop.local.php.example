@@ -1,0 +1,27 @@
+<?php
+/**
+ * Réglages du Mini Shop : copiez ce fichier en config/shop.local.php puis remplissez les valeurs.
+ * Le fichier shop.local.php contient des clés secrètes : ne le publiez jamais.
+ */
+return [
+    // Numéro WhatsApp de la boutique, format international sans « + ».
+    'whatsapp' => '216XXXXXXXX',
+
+    // Points relais réels par gouvernorat (sinon « Point relais <gouvernorat> – centre-ville »).
+    // 'relais' => ['Sfax' => ['Relais Sfax – Route de Tunis', 'Relais Sfax – Sakiet Ezzit']],
+
+    // Le message de confirmation « VitaCalc » arrive TOUJOURS dans l'espace boutique du client (aucun réglage).
+    // Les options ci-dessous l'envoient en plus par e-mail, SMS ou WhatsApp, toujours au nom de VitaCalc.
+
+    // E-mail dont l'expéditeur affiché est « VitaCalc » (le serveur doit pouvoir envoyer des e-mails).
+    // 'email' => ['from' => 'no-reply@votre-domaine.tn', 'nom' => 'VitaCalc'],
+
+    // OPTION 1 : SMS signé « VitaCalc » (Sender ID alphanumérique, comme Glovo ou Yassir) via Infobip.
+    // L'identifiant d'expéditeur doit être enregistré chez le fournisseur / les opérateurs tunisiens.
+    // 'sms' => ['base_url' => 'xxxxx.api.infobip.com', 'api_key' => 'VOTRE_CLE_API', 'sender' => 'VitaCalc'],
+
+    // OPTION 2 : WhatsApp Business (API Cloud Meta). Le profil affiche le nom vérifié de l'entreprise.
+    // 'template' : modèle de message approuvé par Meta (obligatoire pour écrire au client en premier).
+    //   Corps du modèle : « Bonjour {{1}}, votre commande {{2}} est confirmée. Total à payer à la livraison : {{3}}. Livraison prévue : {{4}}. »
+    // 'whatsapp_api' => ['token' => 'VOTRE_TOKEN', 'phone_id' => 'VOTRE_PHONE_NUMBER_ID', 'template' => ['name' => 'commande_confirmee', 'lang' => 'fr']],
+];

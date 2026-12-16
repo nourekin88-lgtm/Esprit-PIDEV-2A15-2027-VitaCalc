@@ -1,0 +1,75 @@
+.conseils .search { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.conseils .search-field { flex: 1 1 270px; }
+.conseils .search-hints { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 26px; color: var(--muted); }
+.conseils .search-hints a, .conseils .chip-cat, .conseils .mc-chip, .conseils .adv-chip {
+    display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 99px;
+    background: var(--mint); color: var(--green); font-size: .84rem; font-weight: 650;
+}
+.conseils .search-hints a:hover { text-decoration: underline; }
+.conseils .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.conseils .perso, .conseils .mes-conseils, .conseils .panel, .conseils .results { scroll-margin-top: 80px; margin-bottom: 24px; }
+.conseils .perso-card, .conseils .mes-conseils, .conseils .panel, .conseils .result {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 3px 16px #21483508;
+}
+.conseils .perso-card summary { display: flex; align-items: center; gap: 14px; padding: clamp(14px, 2.4vw, 26px); cursor: pointer; list-style: none; }
+.conseils .perso-card summary::-webkit-details-marker { display: none; }
+.conseils .perso-card[open] summary { border-bottom: 1px solid var(--line); }
+.conseils .perso-text { display: grid; gap: 4px; flex: 1; }
+.conseils .perso-title { font: 500 clamp(1.25rem, 2.4vw, 1.65rem)/1.15 var(--display); color: var(--pine); }
+.conseils .perso-sub, .conseils .quiz-note, .conseils .disclaimer, .conseils .result p { color: var(--muted); }
+.conseils .quiz, .conseils .mes-conseils, .conseils .panel { padding: clamp(16px, 2.6vw, 28px); }
+.conseils .quiz-head { display: none; align-items: center; gap: 12px; margin-bottom: 16px; }
+.conseils .quiz.is-stepper .quiz-head { display: flex; }
+.conseils .quiz progress { width: 100%; height: 8px; accent-color: var(--green); }
+.conseils .q { border: 0; padding: 0; margin: 0 0 18px; }
+.conseils .q legend { margin: 0 0 8px; font-weight: 720; color: var(--pine); }
+.conseils .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.conseils .opt { position: relative; cursor: pointer; }
+.conseils .opt > input { position: absolute; opacity: 0; }
+.conseils .opt-card { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 10px; }
+.conseils .opt:hover .opt-card, .conseils .opt input:checked + .opt-card { border-color: var(--green); background: var(--mint); }
+.conseils .opt input:focus-visible + .opt-card { outline: 2px solid var(--green); outline-offset: 2px; }
+.conseils .quiz-nav, .conseils .mc-actions, .conseils .mc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.conseils .quiz:not(.is-stepper) .btn-prev, .conseils .quiz:not(.is-stepper) .btn-next { display: none; }
+.conseils .step-error, .conseils .form-error { color: var(--danger); margin-bottom: 12px; }
+.conseils .quiz-note, .conseils .adv-reason, .conseils .disclaimer { font-size: .88rem; margin-top: 12px; }
+.conseils .profil-note, .conseils .mc-intro { margin-bottom: 12px; color: var(--muted); }
+.conseils .mc-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.conseils .mc-head h2, .conseils .results h2, .conseils .conseil-panel-heading h3 { font: 500 clamp(1.12rem, 1.84vw, 1.48rem)/1.15 var(--display); color: var(--pine); }
+.conseils .adv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px; }
+.conseils .adv-card { overflow: hidden; border-radius: 13px; border: 1px solid var(--line); background: #f7faf6; }
+.conseils .adv-img img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+.conseils .adv-body { display: grid; gap: 8px; padding: 14px; }
+.conseils .adv-body h3 { color: var(--pine); font: 500 1.35rem/1.2 var(--display); }
+.conseils .adv-reason { color: var(--muted); margin: 0; }
+.conseils .adv-link, .conseils .result a { color: var(--green); font-weight: 720; }
+.conseils .adv-link:hover, .conseils .result a:hover { text-decoration: underline; }
+.conseils .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; scroll-margin-top: 80px; }
+.conseils .tab { border: 1px solid var(--line); background: var(--panel); color: var(--pine); padding: 8px 13px; border-radius: 99px; font-weight: 650; }
+.conseils .tab:hover { background: var(--mint); }
+.conseils .tab.is-active { background: var(--green); color: #fff; border-color: var(--green); }
+.conseils .dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.conseils .panel { animation: conseils-apparition .22s ease-out; }
+@keyframes conseils-apparition { from { opacity: .55; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.conseils .conseil-panel-heading { margin-bottom: 14px; }
+.conseils .conseil-panel-heading p { color: var(--muted); }
+.conseils .panel-body { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(14px, 3vw, 34px); }
+.conseils .panel-body.sans-photo { grid-template-columns: 1fr; }
+.conseils .photo img { width: 100%; height: clamp(220px, 31vw, 365px); object-fit: cover; border-radius: 12px; }
+.conseils .checks, .conseils .result-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.conseils .checks li { display: flex; align-items: flex-start; gap: 10px; }
+.conseils .tick { background: var(--green); color: white; border-radius: 50%; display: grid; place-items: center; width: 26px; height: 26px; flex: none; }
+.conseils .tick svg, .conseils .banner svg { width: 17px; height: 17px; flex: none; }
+.conseils .advice { display: grid; }
+.conseils .advice span, .conseils .result span:not(.chip-cat) { color: var(--muted); white-space: pre-line; }
+.conseils .banner { display: flex; align-items: center; gap: 9px; background: var(--mint); color: var(--green); border-radius: 10px; padding: 10px 14px; margin-top: 16px; }
+.conseils .result { display: grid; gap: 7px; padding: 15px; }
+.conseils .results .back-link { margin: 8px 0 14px; }
+.conseils [hidden] { display: none !important; }
+@media (max-width: 680px) {
+    .conseils .panel-body { grid-template-columns: 1fr; }
+    .conseils .perso-card summary { flex-wrap: wrap; }
+    .conseils .perso-card summary > .button { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .conseils .panel { animation: none; } }

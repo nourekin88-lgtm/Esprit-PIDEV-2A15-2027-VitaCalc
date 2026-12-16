@@ -1,0 +1,72 @@
+body.vita-meals {
+    isolation: isolate;
+    background: var(--vitacalc-background);
+    color: var(--ink);
+    font: 15px/1.55 var(--sans);
+}
+
+.vita-meals .ambient-dots {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.meal-portal {
+    background: #ffffffdf;
+    border-bottom: 1px solid var(--line);
+}
+
+.meal-portal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding-block: 7px;
+}
+
+.meal-portal-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--green);
+    font-weight: 650;
+    font-size: .875rem;
+    transition: background var(--vitacalc-transition), color var(--vitacalc-transition);
+}
+
+.meal-portal-links a:hover,
+.meal-portal-links a[aria-current] { background: var(--mint); color: var(--pine); }
+
+.vita-meals .hero { background: #ffffff43; }
+.vita-meals .auth-main { background: transparent; }
+.vita-meals .hero-title { font-weight: 500; letter-spacing: -.015em; line-height: 1.08; }
+.vita-meals :is(.section-title, .detail-title, .page-title, .auth-title) { font-weight: 500; letter-spacing: -.015em; }
+.vita-meals .btn { font-weight: 700; transition: background var(--vitacalc-transition), border-color var(--vitacalc-transition), transform var(--vitacalc-transition); }
+.vita-meals .sidebar-nav-wrapper { background: linear-gradient(162deg, #fff 40%, #d9efda); color: var(--pine); border-right: 1px solid var(--line); }
+.vita-meals .sidebar-nav-wrapper :is(.logo-sub, .nav-label, .sidebar-nav a) { color: var(--muted); }
+.vita-meals .sidebar-nav-wrapper .sidebar-nav a:is(:hover, .active) { color: var(--pine); background: var(--mint); }
+.vita-meals .sidebar-nav-wrapper .navbar-logo { border-color: var(--line); }
+.vita-meals .sidebar-nav-wrapper .logo-card { box-shadow: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .vita-meals .recipe-card { transition: transform .3s cubic-bezier(.22, .61, .36, 1), box-shadow .3s ease, border-color .3s ease; }
+    .vita-meals .recipe-card:hover { box-shadow: 0 14px 30px #193c2d24; border-color: #cfe3d6; }
+    .vita-meals .recipe-card .cover img { transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .vita-meals .recipe-card:hover, .vita-meals .recipe-card:hover .cover img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vita-meals .btn, .vita-meals .meal-portal-links a, .vita-meals .recipe-card { transition: none; }
+}
+
+@media print {
+    .meal-portal, .vita-meals .ambient-dots { display: none; }
+}

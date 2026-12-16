@@ -1,0 +1,160 @@
+/* VitaCalc · Suivi sportif : illustrations d'exercices, bibliothèque et programme personnalisé */
+:root { --sport-accent: #e0793a; }
+
+/* ---- Illustrations animées (SVG généré par ExerciceVisuel) ---- */
+.ex-figure {
+    --fx-bg1: #f8fcf5; --fx-bg2: #dcefe0; --fx-base: #2f7d5b; --fx-base-far: #7fb59b;
+    --fx-focus: var(--sport-accent); --fx-focus-far: #f0a773; --fx-sol: #b9d3c0; --fx-ink: #183a2a;
+    display: block; width: 100%; height: auto;
+}
+.ex-figure .fx-s1 { stop-color: var(--fx-bg1); }
+.ex-figure .fx-s2 { stop-color: var(--fx-bg2); }
+.ex-figure .fx-deco { fill: var(--fx-base); opacity: .09; }
+.ex-figure .fx-sol { stroke: var(--fx-sol); stroke-width: 3; stroke-linecap: round; }
+.ex-figure :is(.fx-far, .fx-near, .fx-torso) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ex-figure .fx-near { stroke-width: 9; }
+.ex-figure .fx-far { stroke-width: 8; opacity: .55; }
+.ex-figure .fx-torso { stroke-width: 15; }
+.ex-figure .fx-base { stroke: var(--fx-base); }
+.ex-figure .fx-focus { stroke: var(--fx-focus); }
+.ex-figure .fx-far.fx-base { stroke: var(--fx-base-far); }
+.ex-figure .fx-far.fx-focus { stroke: var(--fx-focus-far); }
+.ex-figure .fx-tete { fill: var(--fx-ink); }
+.ex-figure .fx-haltere { fill: none; stroke: var(--fx-ink); stroke-width: 7; stroke-linecap: round; }
+/* Thèmes de couleurs des couvertures de programmes */
+.ex-theme-1 { --fx-bg1: #f2f8ff; --fx-bg2: #cfe3f7; --fx-base: #2c6aa0; --fx-base-far: #8fb5d6; --fx-focus: #f08a2e; --fx-sol: #b5cde3; --fx-ink: #17344f; }
+.ex-theme-2 { --fx-bg1: #fff6ef; --fx-bg2: #f9d8c0; --fx-base: #a4472b; --fx-base-far: #d39a86; --fx-focus: #1f8a8a; --fx-focus-far: #7cc3c3; --fx-sol: #e6c3ad; --fx-ink: #4a1d10; }
+.ex-theme-3 { --fx-bg1: #f6f3ff; --fx-bg2: #ddd3f5; --fx-base: #5b3fa0; --fx-base-far: #a996d3; --fx-focus: #e0793a; --fx-sol: #cbc0e6; --fx-ink: #2a1a50; }
+.ex-theme-4 { --fx-bg1: #effaf8; --fx-bg2: #c4e8e1; --fx-base: #1d7a72; --fx-base-far: #7fbab4; --fx-focus: #e8a33a; --fx-focus-far: #f2cb86; --fx-sol: #a9d3cc; --fx-ink: #0f3b37; }
+.ex-theme-5 { --fx-bg1: #fff1f4; --fx-bg2: #f8cfd9; --fx-base: #b03a5c; --fx-base-far: #daa0b2; --fx-focus: #2f7d5b; --fx-focus-far: #8fc3a9; --fx-sol: #ebbfcb; --fx-ink: #4d1427; }
+.ex-theme-6 { --fx-bg1: #fffaee; --fx-bg2: #f5e3b3; --fx-base: #8a6a14; --fx-base-far: #c9b270; --fx-focus: #2f7d5b; --fx-focus-far: #8fc3a9; --fx-sol: #e3d29c; --fx-ink: #3c2d05; }
+.ex-theme-7 { --fx-bg1: #f3f6f9; --fx-bg2: #d5dde6; --fx-base: #3b5068; --fx-base-far: #94a5b8; --fx-focus: #e0793a; --fx-sol: #bcc8d5; --fx-ink: #1a2634; }
+.vita-module .module-programme .ex-cover { aspect-ratio: 320 / 150; height: auto; border-radius: 0; }
+
+/* ---- Cartes d'exercices ---- */
+.vita-module .ex-card { padding: 0; gap: 0; overflow: hidden; }
+.vita-module .ex-card-visual { display: block; border-bottom: 1px solid var(--line); background: #eef7ee; }
+.vita-module .ex-card-body { display: grid; gap: 8px; padding: clamp(13px, 1.8vw, 18px); }
+.vita-module .ex-card h3 a { color: inherit; text-decoration: none; }
+.vita-module .ex-card h3 a:hover, .vita-module .ex-card h3 a:focus-visible { text-decoration: underline; }
+.vita-module .ex-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.vita-module .ex-card { position: relative; }
+.vita-module .ex-muscle { font-size: .86rem; }
+.vita-module .ex-meta { display: flex; flex-wrap: wrap; gap: 5px 13px; margin: 2px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .84rem; }
+.vita-module .ex-meta li { display: inline-flex; align-items: center; gap: 5px; }
+.vita-module .ex-meta svg { color: var(--green); }
+
+/* ---- Bandeau « programme personnalisé » ---- */
+.vita-module .sport-cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: clamp(20px, 3vw, 32px);
+    padding: clamp(16px, 2.6vw, 26px); border: 1px solid #c7e0cd; border-radius: 16px;
+    background: linear-gradient(110deg, #fff, var(--mint));
+}
+.vita-module .sport-cta > div { flex: 1 1 280px; }
+.vita-module .sport-cta h2 { font: 500 clamp(1.25rem, 2vw, 1.6rem)/1.15 var(--display); color: var(--pine); }
+.vita-module .sport-cta p { margin-top: 5px; color: var(--muted); max-width: 62ch; }
+
+/* ---- Filtres de la bibliothèque ---- */
+.vita-module .sport-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 8px; }
+.vita-module .sport-filtres .search-field { flex: 1 1 230px; width: auto; }
+.vita-module .sport-filtres select {
+    min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); max-width: 100%;
+}
+.vita-module .sport-compteur { margin: 6px 0 14px; color: var(--muted); font-size: .9rem; }
+
+/* ---- Fiche exercice ---- */
+.vita-module .ex-detail { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 28px); align-items: start; }
+.vita-module .ex-detail-visual { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 3px 15px #2148350e; }
+.vita-module .ex-detail-visual figcaption { display: flex; align-items: center; gap: 8px; padding: 11px 15px; color: var(--muted); font-size: .88rem; }
+.vita-module .ex-legende { width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--sport-accent); }
+.vita-module .ex-detail-info { display: grid; gap: 14px; min-width: 0; }
+.vita-module .ex-description { font-size: 1.04rem; line-height: 1.6; }
+.vita-module .ex-conseil {
+    display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border-radius: 13px; background: var(--mint); color: var(--pine);
+}
+.vita-module .ex-conseil .tile-icon { width: 30px; height: 30px; background: #fff; }
+.vita-module .ex-etapes { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.vita-module .ex-etapes li {
+    position: relative; min-height: 44px; padding: 11px 14px 11px 56px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); counter-increment: etape;
+}
+.vita-module .ex-etapes li::before {
+    content: counter(etape); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700;
+}
+.vita-module .ex-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #0e2a1e; border: 1px solid var(--line); }
+.vita-module .ex-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vita-module .ex-video-lien {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel);
+}
+.vita-module .ex-video-lien p { flex: 1 1 220px; color: var(--muted); }
+
+/* ---- Programme personnalisé : formulaire ---- */
+.vita-module .sport-form { max-width: none; margin-bottom: 8px; }
+.vita-module .sport-choix { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.vita-module .sport-choix legend { margin-bottom: 10px; padding: 0; font-weight: 720; }
+.vita-module .sport-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+.vita-module .sport-option { position: relative; display: block; cursor: pointer; }
+.vita-module .sport-option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.vita-module .sport-option-box {
+    display: grid; gap: 6px; height: 100%; padding: 14px; border: 2px solid var(--line); border-radius: 14px; background: #fcfefc;
+    transition: border-color var(--vitacalc-transition), background var(--vitacalc-transition), box-shadow var(--vitacalc-transition);
+}
+.vita-module .sport-option-box small { color: var(--muted); line-height: 1.35; }
+.vita-module .sport-option:hover .sport-option-box { border-color: #93c0a0; }
+.vita-module .sport-option input:checked + .sport-option-box { border-color: var(--green); background: var(--mint); box-shadow: 0 4px 14px #1c63492e; }
+.vita-module .sport-option input:focus-visible + .sport-option-box { outline: 3px solid #32866a; outline-offset: 2px; }
+.vita-module .sport-check { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 18px; cursor: pointer; }
+.vita-module .sport-check input { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--green); flex: none; }
+.vita-module .sport-form .module-form-grid { margin-bottom: 0; }
+
+/* ---- Programme personnalisé : résultat ---- */
+.vita-module .plan-resume { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; }
+.vita-module .plan-jours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(12px, 2vw, 20px); margin-top: 16px; }
+.vita-module .plan-jour { gap: 4px; }
+.vita-module .plan-jour:hover { transform: none; box-shadow: 0 3px 15px #2148350e; }
+.vita-module .plan-jour-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.vita-module .plan-jour-tete > div:nth-child(2) { flex: 1 1 160px; min-width: 0; }
+.vita-module .plan-jour-tete h3 { font-size: 1.15rem; }
+.vita-module .plan-jour-tete p { font-size: .88rem; }
+.vita-module .plan-num { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--green); color: #fff; font: 600 1.05rem var(--display); }
+.vita-module .plan-progress { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
+.vita-module .plan-progress progress { width: 90px; height: 9px; accent-color: var(--green); }
+.vita-module .plan-phase { display: flex; align-items: center; gap: 7px; margin: 12px 0 2px; font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--green); }
+.vita-module .plan-liste { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vita-module .plan-row { display: grid; grid-template-columns: auto 92px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px; border: 1px solid var(--line); border-radius: 13px; background: #fcfefc; }
+.vita-module .plan-row:has(input:checked) { background: var(--mint); border-color: #b3d6bd; }
+.vita-module .plan-row:has(input:checked) .plan-info strong { text-decoration: line-through; text-decoration-color: #7fb59b; }
+.vita-module .plan-check { display: grid; place-items: center; padding: 6px; cursor: pointer; }
+.vita-module .plan-check input { width: 22px; height: 22px; accent-color: var(--green); cursor: pointer; }
+.vita-module .plan-visuel { display: block; overflow: hidden; border-radius: 10px; }
+.vita-module .plan-info { display: grid; gap: 1px; min-width: 0; font-size: .88rem; color: var(--muted); }
+.vita-module .plan-info a { color: var(--pine); text-decoration: none; font-size: .98rem; }
+.vita-module .plan-info a:hover { text-decoration: underline; }
+.vita-module .plan-minutes { padding-right: 6px; color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.vita-module .plan-repos { display: flex; align-items: center; gap: 9px; margin: 18px 0 0; padding: 12px 15px; border-radius: 13px; background: var(--mint); color: var(--pine); }
+.vita-module .plan-conseils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 13px; }
+.vita-module .plan-conseils .module-card:hover { transform: none; }
+.vita-module .plan-note { margin-top: 14px; color: var(--muted); font-size: .88rem; }
+
+/* ---- Administration ---- */
+.vita-module .module-form-grid .form-field-large { grid-column: 1 / -1; }
+.vita-module .sport-checks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.vita-module .sport-checks legend { padding: 0; margin-bottom: 8px; font-weight: 720; }
+.vita-module .sport-checks label { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+.vita-module .sport-checks input { accent-color: var(--green); }
+.vita-module .field-hint { color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 1080px) { .vita-module .sport-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .vita-module .ex-detail { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+    .vita-module .sport-options { grid-template-columns: 1fr; }
+    .vita-module .plan-row { grid-template-columns: auto 74px minmax(0, 1fr); }
+    .vita-module .plan-minutes { grid-column: 3; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .vita-module .sport-option-box { transition: none; } }
+
+@media print {
+    .sidebar, .topbar, .backdrop, .ambient-dots, .reminder-alerts, .sport-form, .back-link, .page-heading, [data-print], .plan-check, .plan-progress, footer { display: none !important; }
+    .workspace, .content { margin: 0 !important; padding: 0 !important; }
+    .vita-module .plan-jour { break-inside: avoid; box-shadow: none; }
+}

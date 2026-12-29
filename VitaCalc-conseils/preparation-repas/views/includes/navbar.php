@@ -7,7 +7,7 @@ $navFavoris  = $navUser ? \App\Models\Favori::countForUser((int) $navUser['id'])
 <!-- Navbar Start -->
 <nav class="navbar navbar-expand-lg vita-nav sticky-top">
     <div class="container">
-        <a href="../index.php?page=accueil" class="navbar-brand" aria-label="VitaCalc, vue d’ensemble">
+        <a href="../index.php?page=accueil" class="navbar-brand d-lg-none" aria-label="VitaCalc, vue d’ensemble">
             <img src="assets/images/logo/vitacalc-logo.png" alt="VitaCalc - Your Health, Your Balance." class="site-logo">
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
@@ -16,20 +16,7 @@ $navFavoris  = $navUser ? \App\Models\Favori::countForUser((int) $navUser['id'])
         </button>
 
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav mx-lg-auto gap-lg-1 py-3 py-lg-0">
-                <li class="nav-item"><a href="../index.php?page=accueil" class="nav-link">Accueil</a></li>
-                <li class="nav-item"><a href="<?= url('recettes') ?>" class="nav-link <?= isActive('recettes', $currentPage) ?>">Recettes</a></li>
-                <?php if ($navUser): ?>
-                    <li class="nav-item"><a href="<?= url('ingredients') ?>" class="nav-link <?= isActive('ingredients', $currentPage) ?>">Ingrédients</a></li>
-                    <li class="nav-item"><a href="<?= url('frigo') ?>" class="nav-link <?= isActive('frigo', $currentPage) ?>"><i class="bi bi-snow2 me-1"></i>Mon frigo</a></li>
-                    <li class="nav-item">
-                        <a href="<?= url('favoris') ?>" class="nav-link <?= isActive('favoris', $currentPage) ?>">
-                            Favoris <?php if ($navFavoris): ?><span class="nav-count"><?= $navFavoris ?></span><?php endif; ?>
-                        </a>
-                    </li>
-                    <li class="nav-item"><a href="<?= url('courses') ?>" class="nav-link <?= isActive('courses', $currentPage) ?>">Liste de courses</a></li>
-                <?php endif; ?>
-            </ul>
+            <span class="mx-lg-auto"></span>
 
             <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 pb-3 pb-lg-0">
                 <?php if (!$navUser): ?>

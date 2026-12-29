@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=5">
+<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=9">
 <div class="conseils exo-page exo-posture" data-exercice="posture" data-user="<?= e($utilisateur) ?>" data-state="idle" data-config="<?= e(json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) ?>">
     <a class="back-link" href="<?= e(route('conseils')) ?>"><?= icon('back', 18) ?> Retour aux conseils</a>
 
@@ -80,4 +80,4 @@
         </div>
     </section>
 </div>
-<script src="assets/JS/conseils-exercices.js?v=5" defer></script>
+<script src="assets/JS/conseils-exercices.js?v=7" defer></script>

@@ -56,7 +56,7 @@
 .conseils .conseil-panel-heading p { color: var(--muted); }
 .conseils .panel-body { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(14px, 3vw, 34px); }
 .conseils .panel-body.sans-photo { grid-template-columns: 1fr; }
-.conseils .photo img { width: 100%; height: clamp(220px, 31vw, 365px); object-fit: cover; border-radius: 12px; }
+.conseils .photo img, .conseils .photo video { display: block; width: 100%; height: clamp(220px, 31vw, 365px); object-fit: cover; border-radius: 12px; background: var(--mint); }
 .conseils .checks, .conseils .result-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .conseils .checks li { display: flex; align-items: flex-start; gap: 10px; }
 .conseils .tick { background: var(--green); color: white; border-radius: 50%; display: grid; place-items: center; width: 26px; height: 26px; flex: none; }

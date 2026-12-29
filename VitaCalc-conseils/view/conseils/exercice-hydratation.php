@@ -1,5 +1,5 @@
-<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=5">
-<div class="conseils exo-page exo-hydratation" data-exercice="hydratation" data-goal="<?= (int) $eau['verres'] ?>" data-glass="250" data-user="<?= e($utilisateur) ?>" style="--level: 0">
+<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=9">
+<div class="conseils exo-page exo-hydratation" data-exercice="hydratation" data-goal="<?= (int) $eau['verres'] ?>" data-glass="250" data-user="<?= e($utilisateur) ?>">
     <a class="back-link" href="<?= e(route('conseils')) ?>"><?= icon('back', 18) ?> Retour aux conseils</a>
 
     <header class="exo-head">
@@ -45,11 +45,23 @@
             </div>
             <p class="hydr-win" data-win role="status" hidden>Objectif atteint ! Bravo.</p>
 
+            <?php $litres = static fn (float $l): string => rtrim(rtrim(number_format($l, 2, ',', ''), '0'), ','); ?>
+            <?php $fourchette = fn (array $v): string => $v[0] === $v[1] ? $litres($v[0]) : $litres($v[0]) . ' à ' . $litres($v[1]); ?>
+            <div class="hydr-ref" aria-label="Repères d’eau par jour">
+                <div class="hydr-ref-item"><span>Eau totale</span><strong><?= e($fourchette($eau['total'])) ?> L</strong><small>boissons et aliments</small></div>
+                <div class="hydr-ref-item is-drink"><span>À boire</span><strong><?= e($fourchette($eau['litres'])) ?> L</strong><small>soit <?= (int) $eau['verres'] ?> verres</small></div>
+            </div>
+            <details class="hydr-more">
+                <summary>Sport, chaleur : comment adapter ?</summary>
+                <p>Ces repères valent pour une activité et une température modérées. Plus on transpire, plus il faut boire : il n’existe pas de chiffre unique pour le sport.
+                    Boire avant, pendant et après l’effort, et repérer la soif et la couleur des urines. Pour l’ajuster, pesez-vous avant et après une séance : la perte de poids est de l’eau à compenser.</p>
+            </details>
             <p class="hydr-source">
-                <?php if ($perso): ?>Objectif tiré de votre profil nutritionnel. <a href="<?= e(route('inscription')) ?>">Voir mon profil</a><?php else: ?>Objectif standard. <a href="<?= e(route('inscription')) ?>">Compléter mon profil nutritionnel</a><?php endif; ?>
+                <small>Source : <?= e($eau['source']) ?> ; effort et chaleur : American College of Sports Medicine. Repère général, non médical.</small>
+                <?php if ($perso): ?><a href="<?= e(route('inscription')) ?>">Voir mon profil</a><?php else: ?><a href="<?= e(route('inscription')) ?>">Compléter mon profil nutritionnel pour un repère plus précis</a><?php endif; ?>
             </p>
             <a class="text-link" href="<?= e(route('notifications')) ?>"><?= icon('bell', 18) ?> Programmer des rappels d’eau</a>
         </div>
     </section>
 </div>
-<script src="assets/JS/conseils-exercices.js?v=5" defer></script>
+<script src="assets/JS/conseils-exercices.js?v=7" defer></script>

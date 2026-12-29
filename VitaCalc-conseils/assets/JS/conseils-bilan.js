@@ -155,7 +155,7 @@
     days.forEach(function (x) {
       var lv = x.hum ? niveau(x.hum.n) : null;
       var tip = lv ? lv.titre + ' (' + lv.alias + ')' + (x.hum.e && x.hum.e.length ? ' · ' + x.hum.e.map(function (k) { return cfg.emotions[k] || k; }).join(', ') : '') : 'Pas de check-in';
-      html += '<span class="cal-c' + (lv ? ' has' : '') + (x.future ? ' is-future' : '') + '" title="' + esc(x.d + ' · ' + tip) + '"' + (lv ? ' style="background:' + lv.couleur + '33;border-color:' + lv.couleur + '"' : '') + '>' +
+      html += '<span class="cal-c' + (lv ? ' has' : '') + (x.future ? ' is-future' : '') + '" title="' + esc(x.d + ' · ' + tip) + '"' + (lv ? ' data-style="background:' + lv.couleur + '33;border-color:' + lv.couleur + '"' : '') + '>' +
         (lv ? '<i>' + lv.emoji + '</i>' : '') + '<b>' + x.d + '</b></span>';
     });
     return html + '</div>';
@@ -163,9 +163,9 @@
 
   function distBar(dist, total) {
     var html = '<div class="dist" role="img" aria-label="Répartition des humeurs du mois">';
-    cfg.niveaux.forEach(function (lv) { if (dist[lv.n]) html += '<i style="flex:' + dist[lv.n] + ';background:' + lv.couleur + '" title="' + esc(lv.titre + ' : ' + dist[lv.n]) + '"></i>'; });
+    cfg.niveaux.forEach(function (lv) { if (dist[lv.n]) html += '<i data-style="flex:' + dist[lv.n] + ';background:' + lv.couleur + '" title="' + esc(lv.titre + ' : ' + dist[lv.n]) + '"></i>'; });
     html += '</div><ul class="dist-legend">';
-    cfg.niveaux.forEach(function (lv) { html += '<li><span style="background:' + lv.couleur + '"></span>' + lv.emoji + ' ' + esc(lv.alias) + ' <b>' + dist[lv.n] + '</b></li>'; });
+    cfg.niveaux.forEach(function (lv) { html += '<li><span data-style="background:' + lv.couleur + '"></span>' + lv.emoji + ' ' + esc(lv.alias) + ' <b>' + dist[lv.n] + '</b></li>'; });
     return html + '</ul>';
   }
 
@@ -179,7 +179,7 @@
     else out.push(['tip', 'Eau', 'Objectif atteint ' + e.reached + ' jour' + (e.reached > 1 ? 's' : '') + ' sur ' + e.n + ' : vous y êtes presque. Ajoutez un verre en fin d’après-midi.' + link('hydratation')]);
 
     if (!s.n) out.push(['tip', 'Sommeil', 'Aucune nuit enregistrée. Le coach de rythme vous donne un diagnostic, un plan progressif et enregistre vos nuits pour ce bilan.' + link('sommeil', 'Ouvrir le coach')]);
-    else if (s.avg < S.mini) out.push(['warn', 'Sommeil', 'Votre nuit moyenne est de ' + dur(s.avg) + ' pour une cible de 7 h 30 : il vous manque ' + dur(S.cible - s.avg) + ' par nuit, soit ' + dur(s.deficit) + ' sur le mois. Le plan progressif avance le coucher de 30 minutes toutes les 3 nuits.' + link('sommeil', 'Voir le plan')]);
+    else if (s.avg < S.mini) out.push(['warn', 'Sommeil', 'Votre nuit moyenne est de ' + dur(s.avg) + ' pour une cible de ' + dur(S.cible) + ' : il vous manque ' + dur(S.cible - s.avg) + ' par nuit, soit ' + dur(s.deficit) + ' sur le mois. Le plan progressif avance le coucher de 30 minutes toutes les 3 nuits.' + link('sommeil', 'Voir le plan')]);
     else out.push(['good', 'Sommeil', 'Nuit moyenne de ' + dur(s.avg) + ' et ' + s.ok + ' nuit' + (s.ok > 1 ? 's' : '') + ' sur ' + s.n + ' dans la cible : un rythme solide à conserver.']);
 
     if (!h.n) out.push(['tip', 'Humeur', 'Aucun check-in ce mois-ci. Trente secondes par jour suffisent pour repérer ce qui influence votre moral.' + link('humeur')]);
@@ -192,7 +192,7 @@
       if ((topKey === 'fatigue' || topKey === 'epuise') && s.n && s.avg < S.mini) out.push(['warn', 'Lien fatigue · sommeil', 'La fatigue revient souvent dans vos humeurs, et vos nuits sont courtes : le lien est probable. Dormir davantage est votre meilleur levier.' + link('sommeil', 'Corriger mon rythme')]);
     }
     if (st.lien && Math.abs(st.lien.longs - st.lien.courts) >= 0.5) {
-      out.push([st.lien.longs > st.lien.courts ? 'good' : 'tip', 'Lien sommeil · humeur', 'Les jours qui suivent une nuit d’au moins 7 h, votre humeur est de ' + st.lien.longs.toFixed(1).replace('.', ',') + ' sur 5, contre ' + st.lien.courts.toFixed(1).replace('.', ',') + ' après une nuit plus courte.']);
+      out.push([st.lien.longs > st.lien.courts ? 'good' : 'tip', 'Lien sommeil · humeur', 'Les jours qui suivent une nuit d’au moins ' + dur(S.mini) + ', votre humeur est de ' + st.lien.longs.toFixed(1).replace('.', ',') + ' sur 5, contre ' + st.lien.courts.toFixed(1).replace('.', ',') + ' après une nuit plus courte.']);
     }
 
     if (x.total >= cfg.cibleSeances) out.push(['good', 'Exercices', x.total + ' séances guidées sur ' + x.active + ' jour' + (x.active > 1 ? 's' : '') + ' : la régularité est là.']);
@@ -204,7 +204,7 @@
   function goals(st) {
     var list = [
       ['eau', st.eau.score === null ? 0 : st.eau.score, 'Atteindre l’objectif de ' + cfg.objectifEau + ' verres au moins 5 jours par semaine.'],
-      ['sommeil', st.sommeil.score === null ? 0 : st.sommeil.score, 'Dormir au moins 7 h par nuit, 5 nuits sur 7, en avançant le coucher de 30 minutes toutes les 3 nuits.'],
+      ['sommeil', st.sommeil.score === null ? 0 : st.sommeil.score, 'Dormir au moins ' + dur(S.mini) + ' par nuit, 5 nuits sur 7, en avançant le coucher de 30 minutes toutes les 3 nuits.'],
       ['humeur', st.humeur.score === null ? 0 : Math.min(st.humeur.score, 100) * (st.humeur.n >= 20 ? 1 : 0.5), 'Faire un check-in humeur chaque jour : 30 secondes pour repérer ce qui influence votre moral.'],
       ['exo', st.exo.score, 'Faire au moins 3 séances guidées par semaine (respiration, posture ou relaxation).']
     ];
@@ -230,12 +230,12 @@
       '<ul class="bilan-mini">' + [
         ['Eau', st.eau.score, COLORS.eau], ['Sommeil', st.sommeil.score, COLORS.sommeil], ['Humeur', st.humeur.score, COLORS.humeur], ['Exercices', st.exo.score, COLORS.exo]
       ].map(function (r) {
-        return '<li><span>' + r[0] + '</span><div class="mini-bar"><i style="width:' + (r[1] === null ? 0 : Math.round(r[1])) + '%;background:' + r[2] + '"></i></div><b>' + (r[1] === null ? '–' : Math.round(r[1]) + ' %') + '</b></li>';
+        return '<li><span>' + r[0] + '</span><div class="mini-bar"><i data-style="width:' + (r[1] === null ? 0 : Math.round(r[1])) + '%;background:' + r[2] + '"></i></div><b>' + (r[1] === null ? '–' : Math.round(r[1]) + ' %') + '</b></li>';
       }).join('') + '</ul></section>';
 
     html += '<div class="bilan-grid">';
     /* Eau */
-    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" style="background:' + COLORS.eau + '">💧</span> Eau</h2>';
+    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" data-style="background:' + COLORS.eau + '">💧</span> Eau</h2>';
     if (st.eau.n) {
       html += '<ul class="bc-stats"><li><b>' + st.eau.reached + '/' + st.eau.n + '</b><span>jours à l’objectif</span></li><li><b>' + st.eau.avg.toFixed(1).replace('.', ',') + '</b><span>verres par jour</span></li><li><b>' + st.eau.litres.toFixed(1).replace('.', ',') + ' L</b><span>bus au total</span></li><li><b>' + st.eau.best + '</b><span>jours d’affilée (record)</span></li></ul>' +
         barChart(days, { max: Math.max(st.eau.goal * 1.5, 4), label: 'Verres d’eau par jour', line: st.eau.goal, lineLabel: st.eau.goal, value: function (x) { return x.eau; },
@@ -243,28 +243,28 @@
     } else html += '<p class="bc-empty">Aucun verre noté ce mois-ci.' + link('hydratation', 'Ouvrir le défi hydratation') + '</p>';
     html += '</section>';
     /* Sommeil */
-    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" style="background:' + COLORS.sommeil + '">🌙</span> Sommeil</h2>';
+    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" data-style="background:' + COLORS.sommeil + '">🌙</span> Sommeil</h2>';
     if (st.sommeil.n) {
-      html += '<ul class="bc-stats"><li><b>' + dur(st.sommeil.avg) + '</b><span>nuit moyenne</span></li><li><b>' + st.sommeil.ok + '/' + st.sommeil.n + '</b><span>nuits ≥ 7 h</span></li><li><b>' + dur(st.sommeil.deficit) + '</b><span>dette cumulée</span></li><li><b>' + hm(st.sommeil.bed) + '</b><span>coucher moyen</span></li></ul>' +
+      html += '<ul class="bc-stats"><li><b>' + dur(st.sommeil.avg) + '</b><span>nuit moyenne</span></li><li><b>' + st.sommeil.ok + '/' + st.sommeil.n + '</b><span>nuits ≥ ' + dur(S.mini) + '</span></li><li><b>' + dur(st.sommeil.deficit) + '</b><span>dette cumulée</span></li><li><b>' + hm(st.sommeil.bed) + '</b><span>coucher moyen</span></li></ul>' +
         barChart(days, { max: 600, label: 'Durée de sommeil par nuit', band: [S.mini, S.maxi], value: function (x) { return x.eff; },
           color: function (v) { return v < 240 ? '#d65a5a' : v < 360 ? '#f08a5d' : v < S.mini ? '#f4c95d' : v <= S.maxi ? '#2f9e6b' : '#8fcf6b'; }, tip: function (x, v) { return x.d + ' : ' + dur(v) + ' de sommeil'; } });
-      html += '<p class="bc-note">Zone verte : 7 à 9 h de sommeil.</p>';
+      html += '<p class="bc-note">Zone verte : ' + esc(S.plage) + ' de sommeil, d’après votre âge.</p>';
     } else html += '<p class="bc-empty">Aucune nuit enregistrée ce mois-ci.' + link('sommeil', 'Ouvrir le coach de rythme') + '</p>';
     html += '</section>';
     /* Humeur */
-    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" style="background:' + COLORS.humeur + '">🙂</span> Humeur</h2>';
+    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" data-style="background:' + COLORS.humeur + '">🙂</span> Humeur</h2>';
     if (st.humeur.n) {
       var topChips = st.humeur.top.map(function (t) { return '<span class="chip-top">' + esc(cfg.emotions[t[0]] || t[0]) + ' <b>×' + t[1] + '</b></span>'; }).join('');
       html += moodCalendar(days, view.y, view.m) + distBar(st.humeur.dist, st.humeur.n) + (topChips ? '<p class="bc-note">Mots les plus choisis</p><div class="chips-top">' + topChips + '</div>' : '');
     } else html += '<p class="bc-empty">Aucun check-in ce mois-ci.' + link('humeur', 'Faire un check-in') + '</p>';
     html += '</section>';
     /* Exercices */
-    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" style="background:' + COLORS.exo + '">🧘</span> Exercices</h2>';
+    html += '<section class="exo-panel bilan-card"><h2><span class="bc-ico" data-style="background:' + COLORS.exo + '">🧘</span> Exercices</h2>';
     if (st.exo.total) {
       var mx = Math.max(1, st.exo.by.respiration, st.exo.by.posture, st.exo.by.relaxation);
       html += '<ul class="bc-stats"><li><b>' + st.exo.total + '</b><span>séances terminées</span></li><li><b>' + st.exo.active + '</b><span>jours actifs</span></li><li><b>' + Math.round(st.exo.score) + ' %</b><span>de l’objectif (' + cfg.cibleSeances + ')</span></li></ul><div class="exo-bars">' +
         ['respiration', 'posture', 'relaxation'].map(function (k) {
-          return '<div class="exo-bar"><span>' + esc(cfg.labels[k]) + '</span><div><i style="width:' + (st.exo.by[k] / mx * 100).toFixed(0) + '%"></i></div><b>' + st.exo.by[k] + '</b></div>';
+          return '<div class="exo-bar"><span>' + esc(cfg.labels[k]) + '</span><div><i data-style="width:' + (st.exo.by[k] / mx * 100).toFixed(0) + '%"></i></div><b>' + st.exo.by[k] + '</b></div>';
         }).join('') + '</div>';
     } else html += '<p class="bc-empty">Aucune séance terminée ce mois-ci.' + link('respiration') + link('posture') + '</p>';
     html += '</section></div>';

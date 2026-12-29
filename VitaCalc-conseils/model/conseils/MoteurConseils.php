@@ -30,6 +30,16 @@ class MoteurConseils
         'aucun'          => 'Pas d’objectif particulier',
     ];
 
+    // Questions facultatives « Votre quotidien » : une réponse absente ou inconnue est simplement ignorée.
+    public const SITUATIONS = [
+        'etudiant' => 'Étudiant',
+        'examens'  => 'Étudiant en période d’examens',
+        'salarie'  => 'Salarié',
+        'autre'    => 'Autre situation',
+    ];
+    public const TEMPS_TRAVAIL = ['moins4' => 'Moins de 4 h', '4a8' => '4 à 8 h', 'plus8' => 'Plus de 8 h'];
+    public const TEMPS_ECRAN   = ['moins2' => 'Moins de 2 h', '2a4' => '2 à 4 h', 'plus4' => 'Plus de 4 h'];
+
     // Points ajoutés à chaque catégorie selon l'objectif physique (critère principal).
     private const POINTS_OBJECTIF = [
         'prise-de-masse' => ['nutrition' => 3, 'sport' => 3, 'recuperation' => 3, 'sommeil' => 1],
@@ -158,11 +168,18 @@ class MoteurConseils
         if (!$objectifDansProfil && !isset(self::OBJECTIFS[$objectif])) {
             return null;
         }
+        $situation = input($post, 'situation');
+        $temps     = input($post, 'temps');
+        $ecrans    = input($post, 'ecrans');
         return [
             'aspect'   => $aspect,
             'sommeil'  => $sommeil,
             'stress'   => $stress,
             'objectif' => isset(self::OBJECTIFS[$objectif]) ? $objectif : null,
+            // Facultatif : null si la personne n'a pas répondu.
+            'situation' => isset(self::SITUATIONS[$situation]) ? $situation : null,
+            'temps'     => isset(self::TEMPS_TRAVAIL[$temps]) ? $temps : null,
+            'ecrans'    => isset(self::TEMPS_ECRAN[$ecrans]) ? $ecrans : null,
         ];
     }
 

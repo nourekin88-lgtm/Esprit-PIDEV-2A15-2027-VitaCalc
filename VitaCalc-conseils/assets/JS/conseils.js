@@ -69,6 +69,7 @@
   total.textContent = steps.length;
 
   function valid(step) {
+    if (step.hasAttribute('data-facultatif')) return true;   // « Votre quotidien » : on peut passer sans répondre
     var groups = {};
     Array.prototype.forEach.call(step.querySelectorAll('input[type="radio"]'), function (r) {
       groups[r.name] = groups[r.name] || r.checked;
@@ -93,7 +94,23 @@
   });
   prev.addEventListener('click', function () { index -= 1; render(); });
 
+  // Réponses facultatives gardées dans ce navigateur pour ne pas les redemander à la prochaine session.
+  var memo = 'vitacalc-conseils-quotidien';
+  var deja = {};
+  try { deja = JSON.parse(localStorage.getItem(memo) || '{}') || {}; } catch (e) { deja = {}; }
+  ['situation', 'temps', 'ecrans'].forEach(function (champ) {
+    if (form.querySelector('input[name="' + champ + '"]:checked') || !deja[champ]) return;
+    var r = form.querySelector('input[name="' + champ + '"][value="' + String(deja[champ]).replace(/[^a-z0-9]/g, '') + '"]');
+    if (r) r.checked = true;
+  });
+
   form.addEventListener('submit', function (e) {
+    var memoire = {};
+    ['situation', 'temps', 'ecrans'].forEach(function (champ) {
+      var r = form.querySelector('input[name="' + champ + '"]:checked');
+      if (r) memoire[champ] = r.value;
+    });
+    try { localStorage.setItem(memo, JSON.stringify(memoire)); } catch (err) { /* stockage indisponible */ }
     for (var i = 0; i < steps.length; i++) {
       if (!valid(steps[i])) {
         e.preventDefault();
@@ -106,4 +123,24 @@
   });
 
   render();
+})();
+
+/* Vidéos décoratives : lues seulement quand elles sont visibles ; image fixe si l'on préfère moins d'animations. */
+(function () {
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.conseils .photo-video'));
+  if (!videos.length) return;
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calme || !('IntersectionObserver' in window)) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var v = entry.target;
+      if (entry.isIntersecting) {
+        var lecture = v.play();
+        if (lecture && lecture.catch) lecture.catch(function () { /* lecture refusée : l'image de remplacement reste affichée */ });
+      } else {
+        v.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  videos.forEach(function (v) { observer.observe(v); });
 })();

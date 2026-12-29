@@ -1,10 +1,26 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../model/conseils/MoteurConseils.php';
+require_once __DIR__ . '/../model/conseils/ReferentielCiblage.php';
+require_once __DIR__ . '/../model/conseils/DeductionCiblage.php';
+require_once __DIR__ . '/../model/conseils/ReperesSante.php';
+require_once __DIR__ . '/../model/conseils/ContexteBienEtre.php';
+require_once __DIR__ . '/../model/conseils/InstallationConseils.php';
+
 final class GestionConseilsController extends Controller
 {
+    private const LIBELLES_CONDITIONS = [
+        'sommeil_court' => 'nuits courtes', 'sommeil_irregulier' => 'horaires irréguliers', 'reveil_precoce' => 'réveil précoce',
+        'sommeil_mauvais' => 'sommeil jugé mauvais', 'eau_faible' => 'boit peu', 'activite_baisse' => 'activité en baisse',
+        'humeur_basse' => 'humeur basse', 'stress_recurrent' => 'stress noté au journal', 'stress_eleve' => 'stress élevé',
+        'stress_moyen' => 'stress moyen', 'etudiant' => 'étudiant', 'examens' => 'examens', 'salarie' => 'salarié',
+        'longues_journees' => 'journées longues', 'ecrans_eleves' => 'beaucoup d’écran',
+    ];
+
     public function dashboard(): void
     {
+        InstallationConseils::installerSansBloquer();
         $categories = CategorieConseil::avecNombre();
         $derniers = Conseil::listeAvecCategorie(null, 5);
         $stats = [
@@ -19,11 +35,13 @@ final class GestionConseilsController extends Controller
     public function liste(bool $categories): void
     {
         $filtre = filter_var(input($_GET, 'categorie'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: null;
+        InstallationConseils::installerSansBloquer();
         $records = $categories ? CategorieConseil::avecNombre() : Conseil::listeAvecCategorie($filtre);
+        $ciblages = $categories ? [] : self::ciblages();
         $filtrables = $categories ? [] : CategorieConseil::all();
         $key = self::key($categories);
         $title = $categories ? 'Gérer les catégories' : 'Gérer les conseils';
-        $this->show('liste', $title, $key, compact('categories', 'filtre', 'filtrables', 'records', 'key'));
+        $this->show('liste', $title, $key, compact('categories', 'filtre', 'filtrables', 'records', 'key', 'ciblages'));
     }
 
     public function formulaire(bool $categories, bool $editing, string $method): void
@@ -123,6 +141,36 @@ final class GestionConseilsController extends Controller
             $errors['date_publication'] = 'Saisissez une date valide.';
         }
         return $errors;
+    }
+
+    /**
+     * Aperçu, en lecture seule, de la manière dont le moteur cible chaque conseil (id => [origine, texte]).
+     * Rien n'est enregistré : la fiche vient du référentiel du module, ou est déduite du titre et du contenu.
+     */
+    private static function ciblages(): array
+    {
+        $apercus = [];
+        foreach (Conseil::all() as $conseil) {
+            $fiche = DeductionCiblage::pour($conseil->titre, $conseil->contenu);
+            $morceaux = [];
+            $libelle = static fn (array $cles, array $libelles): string => mb_strtolower(implode(', ', array_map(
+                static fn (string $k): string => $libelles[$k] ?? $k, $cles)), 'UTF-8');
+            if (isset($fiche['o'])) {
+                $morceaux[] = 'objectif : ' . $libelle($fiche['o'], ContexteBienEtre::OBJECTIFS);
+            }
+            if (isset($fiche['act'])) {
+                $morceaux[] = $libelle($fiche['act'], ContexteBienEtre::ACTIVITES);
+            }
+            if (isset($fiche['age'])) {
+                $morceaux[] = $fiche['age'][1] >= 120 ? 'dès ' . $fiche['age'][0] . ' ans' : $fiche['age'][0] . ' à ' . $fiche['age'][1] . ' ans';
+            }
+            if (isset($fiche['c'])) {
+                $morceaux[] = implode(', ', array_map(static fn (string $c): string => self::LIBELLES_CONDITIONS[$c] ?? $c, $fiche['c']));
+            }
+            $origine = ['referentiel' => 'Fiche du module', 'deduit' => 'Ciblage déduit', 'general' => 'Conseil général'][$fiche['origine']];
+            $apercus[$conseil->id] = [$origine, $morceaux === [] ? 'Proposé à tous, selon la catégorie' : ucfirst(implode(' · ', $morceaux))];
+        }
+        return $apercus;
     }
 
     private static function record(bool $categories): CategorieConseil|Conseil|null

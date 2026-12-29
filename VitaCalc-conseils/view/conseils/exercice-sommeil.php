@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=5">
+<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=9">
 <div class="conseils exo-page exo-sommeil" data-exercice="sommeil" data-user="<?= e($utilisateur) ?>" data-config="<?= e(json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) ?>">
     <a class="back-link" href="<?= e(route('conseils')) ?>"><?= icon('back', 18) ?> Retour aux conseils</a>
 
@@ -46,6 +46,11 @@
                 <p>Indiquez vos horaires habituels : vous obtenez un diagnostic, ce qui va déjà bien, des conseils ciblés et un plan progressif.</p>
             </div>
         </header>
+        <p class="coach-target">
+            <?= icon('target', 16) ?>
+            Votre cible : <strong><?= e($config['coach']['plage']) ?> de sommeil</strong> (<?= e($config['coach']['public']) ?>).
+            <small>Repère : <?= e($config['coach']['source']) ?>. Le besoin varie d’une personne à l’autre.</small>
+        </p>
 
         <form class="coach-form" data-coach-form novalidate>
             <div class="coach-fields">
@@ -81,6 +86,12 @@
             <div class="coach-timeline" data-timeline></div>
             <div class="coach-alert" data-alert hidden></div>
 
+            <div class="coach-synth" data-synth hidden>
+                <div class="coach-chips"><span class="coach-chip is-ok" data-chip-ok></span><span class="coach-chip is-todo" data-chip-todo></span></div>
+                <p class="coach-first" data-first></p>
+            </div>
+            <details class="coach-details">
+            <summary>Voir le détail</summary>
             <div class="coach-cols">
                 <section class="coach-good">
                     <h3><?= icon('check', 18) ?> Ce qui va déjà bien</h3>
@@ -91,6 +102,8 @@
                     <div data-tips></div>
                 </section>
             </div>
+
+            </details>
 
             <section class="coach-plan">
                 <h3><?= icon('calendar', 18) ?> Plan progressif</h3>
@@ -107,5 +120,5 @@
         </div>
     </section>
 </div>
-<script src="assets/JS/conseils-exercices.js?v=5" defer></script>
-<script src="assets/JS/conseils-bienetre.js?v=2" defer></script>
+<script src="assets/JS/conseils-exercices.js?v=7" defer></script>
+<script src="assets/JS/conseils-bienetre.js?v=4" defer></script>

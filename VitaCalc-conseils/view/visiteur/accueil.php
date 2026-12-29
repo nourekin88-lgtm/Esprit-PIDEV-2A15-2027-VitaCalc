@@ -72,6 +72,7 @@ $heroFirst = array_key_first($heroGoals);
     <link href="assets/visiteur/css/theme.css?v=2" rel="stylesheet">
     <link href="assets/visiteur/css/front.css?v=2" rel="stylesheet">
     <link href="assets/visiteur/css/visiteur.css?v=4" rel="stylesheet">
+<link rel="stylesheet" href="assets/CSS/compact.css?v=3">
 </head>
 <body>
 <div id="spinner" class="show"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Chargement...</span></div></div>

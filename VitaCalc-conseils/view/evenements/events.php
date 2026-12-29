@@ -36,7 +36,7 @@
 </header>
 <div class="shell">
  <div id="eventHero" class="event-hero-host" hidden></div>
- <section class="map-section" aria-labelledby="mapHeading">
+ <section class="map-section" id="carte" aria-labelledby="mapHeading">
   <div class="map-intro">
    <span class="eyebrow">ÉVÉNEMENTS PRÈS DE CHEZ VOUS</span>
    <h2 class="section-title" id="mapHeading">Explorez Tunis sur la carte</h2>

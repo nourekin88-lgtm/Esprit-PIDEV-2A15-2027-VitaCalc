@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
     <?php require_once __DIR__ . '/head.php'; ?>
+<link rel="stylesheet" href="assets/CSS/compact.css?v=3">
+<link rel="stylesheet" href="assets/CSS/transition.css?v=1">
 </head>
 <body class="<?= $adminArea ? 'admin-area' : 'public-area' ?>">
     <a class="skip" href="#contenu">Aller au contenu</a>

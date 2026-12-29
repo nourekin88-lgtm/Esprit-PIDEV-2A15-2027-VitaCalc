@@ -78,12 +78,17 @@ final class ExercicesBienEtre
      * et coach de rythme (diagnostic, points forts, conseils ciblés, plan progressif).
      * Habitude : [intitulé de la case, titre du conseil, texte du conseil, exercice lié ou null].
      */
-    public static function configSommeil(): array
+    public static function configSommeil(?int $age = null): array
     {
+        $besoin = ReperesSante::sommeil($age);
         return [
-            'latence' => 15, 'cycle' => 90, 'options' => [4, 5, 6], 'recommande' => 5,
+            'latence' => 15, 'cycle' => 90, 'options' => [4, 5, 6],
+            // Nombre de cycles de 90 min le plus proche de la cible de l'âge (5 pour un adulte, 6 pour un adolescent).
+            'recommande' => max(4, min(6, (int) round($besoin['cible'] / 90))),
             'coach' => [
-                'cible' => 450, 'mini' => 420, 'maxi' => 540, 'pas' => 30, 'jours' => 3,
+                'cible' => $besoin['cible'], 'mini' => $besoin['mini'], 'maxi' => $besoin['maxi'],
+                'plage' => self::plageSommeil($besoin), 'public' => $besoin['libelle'], 'source' => $besoin['source'],
+                'pas' => 30, 'jours' => 3,
                 'exemple' => ['coucher' => '00:00', 'reveil' => '03:00', 'vise' => '07:00'],
                 'reveilPrecoce' => [
                     'volontaire' => ['Un réveil à {h} écourte fortement la nuit',
@@ -255,12 +260,14 @@ final class ExercicesBienEtre
     }
 
     /** Données du bilan mensuel : objectif d'eau, cible de sommeil et libellés des niveaux d'humeur. */
-    public static function configBilan(array $eau, array $categories): array
+    public static function configBilan(array $eau, array $categories, ?int $age = null): array
     {
         $humeur = self::configHumeur($categories);
+        $besoin = ReperesSante::sommeil($age);
         return [
             'objectifEau' => (int) $eau['verres'], 'verreMl' => 250, 'personnalise' => (bool) $eau['personnalise'],
-            'sommeil' => ['cible' => 450, 'mini' => 420, 'maxi' => 540, 'latence' => 15],
+            'sommeil' => ['cible' => $besoin['cible'], 'mini' => $besoin['mini'], 'maxi' => $besoin['maxi'], 'latence' => 15,
+                'plage' => self::plageSommeil($besoin)],
             'niveaux' => array_map(static fn (array $n): array => [
                 'n' => $n['n'], 'emoji' => $n['emoji'], 'titre' => $n['titre'], 'alias' => $n['alias'], 'couleur' => $n['couleur'],
             ], $humeur['niveaux']),
@@ -271,21 +278,24 @@ final class ExercicesBienEtre
         ];
     }
 
-    /**
-     * Objectif d'eau du jour, en verres de 25 cl.
-     * Si l'utilisateur a un profil nutritionnel, on reprend le repère calculé par le module Nutrition
-     * (NutritionPlan::estimate, comme sur la page « Mon profil ») ; sinon 8 verres.
-     */
-    public static function objectifEau(?array $profil, string $activite): array
+    /** « 7 à 9 h », « 8 à 10 h »… */
+    private static function plageSommeil(array $besoin): string
     {
-        if ($profil !== null) {
-            $eau = NutritionPlan::estimate($profil, $activite)['water'];
-            if ($eau !== null) {
-                $litres = ($eau[0] + $eau[1]) / 2;
-                return ['verres' => max(4, min(14, (int) round($litres / self::VERRE_LITRES))), 'personnalise' => true];
-            }
-        }
-        return ['verres' => 8, 'personnalise' => false];
+        return intdiv($besoin['mini'], 60) . ' à ' . intdiv($besoin['maxi'], 60) . ' h';
+    }
+
+    /**
+     * Objectif d'eau du jour, en verres de 25 cl, d'après les repères de l'EFSA (ReperesSante::eau) :
+     * genre et âge du profil Nutrition (lecture seule). Aucune marge chiffrée pour l'activité : les sportifs adaptent selon la sueur.
+     * Sans profil : repère adulte en fourchette, sans marge d'activité.
+     */
+    public static function objectifEau(?array $profil, ?string $activite): array
+    {
+        $genre = $profil['genre'] ?? null;
+        $age = isset($profil['age']) ? (int) $profil['age'] : null;
+        $repere = ReperesSante::eau($profil === null ? null : (string) $genre, $age, $profil === null ? null : $activite);
+        return ['verres' => $repere['verres'], 'personnalise' => $profil !== null, 'litres' => $repere['litres'],
+            'total' => $repere['total'], 'sportif' => $repere['sportif'], 'precis' => $repere['precis'], 'source' => $repere['source']];
     }
 
     /**

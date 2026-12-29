@@ -38,7 +38,12 @@
                 <?php foreach ($records as $item): ?>
                     <?php $itemName = $categories ? $item['nom'] : $item['titre']; ?>
                     <tr>
-                        <th scope="row"><?= e($itemName) ?></th>
+                        <th scope="row"><?= e($itemName) ?>
+                            <?php if (!$categories): ?>
+                                <?php [$origine, $cible] = $ciblages[(int) $item['id']] ?? ['Conseil général', 'Proposé à tous, selon la catégorie']; ?>
+                                <br><small title="Aperçu en lecture seule du ciblage utilisé par le moteur de personnalisation"><?= e($origine) ?> · <?= e($cible) ?></small>
+                            <?php endif; ?>
+                        </th>
                         <td><?= e($categories ? ($item['description'] ?? '') : $item['categorie']) ?></td>
                         <td><?= e($categories ? (int) $item['nb'] : date('d/m/Y', strtotime($item['date_publication']))) ?></td>
                         <td><div class="row-actions">

@@ -12,10 +12,11 @@
 <body class="vita-meals">
     <?php
     require BASE_PATH . '/views/includes/ambiance.php';
-    require BASE_PATH . '/views/includes/portail.php';
     require_once BASE_PATH . '/views/includes/spinner.php';
-    require_once BASE_PATH . '/views/includes/navbar.php';
+    require BASE_PATH . '/views/includes/sidebar.php';
     ?>
+    <div class="meal-workspace">
+    <?php require_once BASE_PATH . '/views/includes/navbar.php'; ?>
 
     <main>
         <?php require BASE_PATH . '/views/includes/flash.php'; ?>
@@ -24,6 +25,7 @@
 
     <?php
     require_once BASE_PATH . '/views/includes/footer.php';
+    echo '</div>';
     require_once BASE_PATH . '/views/includes/scripts.php';
     ?>
 </body>

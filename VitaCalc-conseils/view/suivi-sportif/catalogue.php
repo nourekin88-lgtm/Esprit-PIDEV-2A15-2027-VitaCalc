@@ -17,7 +17,6 @@
             <h2 id="cta-titre">Un programme fait pour toi</h2>
             <p>Indique ton objectif, ton niveau, le temps dont tu disposes et ton matériel. VitaCalc compose ta semaine d’entraînement, avec des illustrations et des vidéos pour chaque exercice.</p>
         </div>
-        <a class="button button-primary" href="<?= e(route('suivi-sportif-mon-programme')) ?>">Composer ma semaine <?= icon('arrow', 17) ?></a>
     </section>
     <section class="module-section" id="programmes" aria-labelledby="programmes-titre">
         <div class="module-section-header"><h2 id="programmes-titre" class="section-title">Nos programmes</h2></div>
@@ -48,7 +47,7 @@
         <?php endif; ?>
     </section>
     <?php if ($apercu !== []): ?>
-        <section class="module-section" aria-labelledby="jour-titre">
+        <section class="module-section" id="exercices-decouvrir" aria-labelledby="jour-titre">
             <div class="module-section-header">
                 <h2 id="jour-titre" class="section-title">Exercices à découvrir</h2>
                 <a class="text-link" href="<?= e(route('suivi-sportif-exercices')) ?>">Les <?= e((int) $nbExercices) ?> exercices <?= icon('arrow', 16) ?></a>

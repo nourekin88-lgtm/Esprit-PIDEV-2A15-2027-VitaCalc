@@ -15,3 +15,4 @@
 <link href="assets/css/theme.css?v=2" rel="stylesheet">
 <link href="assets/css/front.css?v=2" rel="stylesheet">
 <?php require BASE_PATH . '/views/includes/charte.php'; ?>
+<link href="../assets/CSS/transition.css?v=1" rel="stylesheet">

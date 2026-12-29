@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="assets/CSS/styleAdmin.css?v=3">
 <?php endif; ?>
 <?php if (in_array($currentPage, ['regimes', 'objectifs', 'inscription'], true)): ?>
-    <link rel="stylesheet" href="assets/CSS/styleNutrition.css?v=3">
+    <link rel="stylesheet" href="assets/CSS/styleNutrition.css?v=5">
 <?php endif; ?>
 <?php if (isset($eventsPage)): ?>
     <meta name="event-csrf" content="<?= e(csrfToken()) ?>">

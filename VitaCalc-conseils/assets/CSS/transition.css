@@ -1,0 +1,17 @@
+/* Même effet d'arrivée dans tous les modules : la page monte et devient nette.
+   La barre de gauche ne bouge pas. Aucun état ne reste après l'animation. */
+.workspace > main.content,
+.meal-workspace > main {
+    animation: page-arrivee .45s cubic-bezier(.22, .8, .3, 1) backwards;
+}
+@keyframes page-arrivee {
+    from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+}
+/* L'ancien voile blanc du meal prep et l'ancien effet des conseils sont remplacés. */
+body.vita-meals #spinner { display: none; }
+.conseils .panel { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+    .workspace > main.content,
+    .meal-workspace > main { animation: none; }
+}

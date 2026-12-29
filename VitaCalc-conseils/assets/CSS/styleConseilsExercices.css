@@ -480,3 +480,144 @@ line.rz { fill: none; }
     .sleep-chart .ch-line { stroke-dashoffset: 0; }
     .sleep-chart .ch-area, .sleep-chart .ch-bar { opacity: 1; }
 }
+
+/* Coach de sommeil : cible selon l'âge ; hydratation : repère EFSA */
+.coach-target { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; padding: 10px 14px; border-radius: 11px; background: #eeedfb; color: var(--pine); }
+.coach-target svg { color: #6f6bd8; }
+.coach-target small { flex-basis: 100%; color: var(--muted); }
+.hydr-source small { display: block; margin-top: 4px; color: var(--muted); }
+
+/* ---------- Conseils personnalisés (moteur de personnalisation) ---------- */
+.conseils .adv-grid { grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr)); gap: 16px; }
+.conseils .adv-card {
+    --accent: var(--green); --accent-soft: var(--mint);
+    position: relative; display: flex; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: 0 4px 18px #2148350d; transition: transform .2s ease, box-shadow .2s ease, opacity .5s ease;
+}
+@media (hover: hover) { .conseils .adv-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #21483517; } }
+.conseils .adv-card.is-leaving { opacity: .45; }
+.conseils .adv-cat-nutrition { --accent: #2f8a62; --accent-soft: #e4f3ea; }
+.conseils .adv-cat-sport { --accent: #e0793a; --accent-soft: #fdeee3; }
+.conseils .adv-cat-sommeil { --accent: #6f6bd8; --accent-soft: #eeedfb; }
+.conseils .adv-cat-hydratation { --accent: #2f8fc9; --accent-soft: #e5f2fa; }
+.conseils .adv-cat-gestion-du-stress { --accent: #2a9d8f; --accent-soft: #e2f4f1; }
+.conseils .adv-cat-sante-mentale { --accent: #c56a8e; --accent-soft: #faebf1; }
+.conseils .adv-cat-posture-et-ergonomie { --accent: #8a6d3b; --accent-soft: #f4eee3; }
+.conseils .adv-cat-bien-etre-numerique { --accent: #5d7186; --accent-soft: #eaeff3; }
+.conseils .adv-cat-recuperation { --accent: #4fa77b; --accent-soft: #e6f4ec; }
+.conseils .adv-cat-hygiene-de-vie { --accent: #b38b2e; --accent-soft: #f8f0dc; }
+.conseils .adv-body { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 16px 16px 14px; }
+.conseils .adv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.conseils .adv-card .adv-chip { background: var(--accent-soft); color: var(--accent); }
+.conseils .adv-type { font-size: .76rem; font-weight: 700; letter-spacing: .01em; padding: 3px 9px; border-radius: 99px; }
+.conseils .adv-personnalise .adv-type { background: var(--green); color: #fff; }
+.conseils .adv-general .adv-type { border: 1px solid var(--line); color: var(--muted); }
+.conseils .adv-body h3 { font: 500 1.18rem/1.25 var(--display); color: var(--pine); }
+.conseils .adv-text { color: var(--muted); }
+.conseils .adv-action { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 11px; background: var(--accent-soft); color: var(--ink); }
+.conseils .adv-action-ico { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--panel); color: var(--accent); }
+.conseils .adv-action strong { display: block; color: var(--accent); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.conseils .adv-repere { margin: 0; padding-left: 10px; border-left: 3px solid var(--accent); color: var(--pine); font-size: .9rem; font-weight: 600; }
+.conseils .adv-why summary { cursor: pointer; width: fit-content; color: var(--green); font-weight: 700; font-size: .9rem; }
+.conseils .adv-why summary:hover { text-decoration: underline; }
+.conseils .adv-why ul { display: grid; gap: 4px; margin: 8px 0 0; padding: 0 0 0 18px; color: var(--muted); font-size: .9rem; }
+.conseils .adv-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
+.conseils .adv-feedback { display: flex; flex-wrap: wrap; gap: 6px; }
+.conseils .adv-fb { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--muted); font-size: .82rem; font-weight: 650; cursor: pointer; }
+.conseils .adv-fb:hover, .conseils .adv-fb:focus-visible { border-color: var(--green); color: var(--green); }
+.conseils .adv-merci { margin: 0; color: var(--green); font-weight: 650; font-size: .9rem; }
+.conseils .mc-notice { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 16px; padding: 11px 14px; border: 1px solid #efcf8f; border-radius: 11px; background: #fff7e6; color: #6b4b0f; }
+.conseils .mc-note { margin-top: 14px; color: var(--muted); font-size: .84rem; }
+.conseils .quiz .step[data-facultatif] .q legend::after { content: " · facultatif"; color: var(--muted); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .conseils .adv-card { transition: none; } .conseils .adv-card:hover { transform: none; } }
+
+/* ---------- Refonte visuelle : tuiles d'exercices, respiration, coach de sommeil ---------- */
+.exo-grid .exo-card { position: relative; border-left: 5px solid var(--tile, var(--green)); }
+.exo-grid .exo-card > span:first-child { display: grid; place-items: center; flex: none; width: 54px; height: 54px; border-radius: 16px; background: var(--tile-bg, var(--mint)); color: var(--tile, var(--green)); }
+.exo-grid .exo-card:nth-of-type(1) { --tile: #2a9d8f; --tile-bg: #e2f4f1; }
+.exo-grid .exo-card:nth-of-type(2) { --tile: #2f8fc9; --tile-bg: #e5f2fa; }
+.exo-grid .exo-card:nth-of-type(3) { --tile: #8a6d3b; --tile-bg: #f4eee3; }
+.exo-grid .exo-card:nth-of-type(4) { --tile: #6f6bd8; --tile-bg: #eeedfb; }
+.exo-grid .exo-card:nth-of-type(5) { --tile: #3f9a6f; --tile-bg: #e6f4ec; }
+.exo-grid .exo-card:nth-of-type(6) { --tile: #c56a8e; --tile-bg: #faebf1; }
+
+.breath-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 18px; }
+.breath-compare .bc-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--bc, var(--green)); border-radius: 16px; box-shadow: 0 3px 14px #21483508; }
+.breath-compare .bc-carree { --bc: #2f8fc9; }
+.breath-compare .bc-coherence { --bc: #2a9d8f; }
+.breath-compare .bc-tag { width: fit-content; padding: 3px 10px; border-radius: 99px; background: var(--mint); color: var(--bc); font-size: .8rem; font-weight: 700; }
+.breath-compare h2 { margin: 0; font: 600 1.15rem/1.2 var(--display); color: var(--pine); }
+.breath-compare h2 small { display: block; margin-top: 2px; color: var(--muted); font: 500 .85rem var(--display); letter-spacing: .08em; }
+.breath-compare p { margin: 0; color: var(--muted); }
+.breath-compare p strong { color: var(--ink); }
+.breath-compare .bc-diff { grid-column: 1 / -1; padding: 10px 14px; border-radius: 12px; background: var(--mint); color: var(--pine); }
+@media (max-width: 640px) { .breath-compare { grid-template-columns: 1fr; } }
+
+.coach-synth { display: grid; gap: 8px; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.coach-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.coach-chip { padding: 5px 12px; border-radius: 99px; font-weight: 700; font-size: .9rem; }
+.coach-chip.is-ok { background: #e4f3ea; color: #1c6349; }
+.coach-chip.is-todo { background: #fdeee3; color: #b4561f; }
+.coach-first { margin: 0; color: var(--pine); font-weight: 600; }
+.coach-first::before { content: "À faire en premier : "; color: var(--muted); font-weight: 500; }
+.coach-details { margin: 0 0 16px; }
+.coach-details > summary { cursor: pointer; width: fit-content; margin-bottom: 12px; color: var(--green); font-weight: 700; }
+
+/* ---------- Listes de conseils par catégorie : cartes courtes, détail replié ---------- */
+.conseils .panel { --acc: var(--green); --acc-bg: var(--mint); }
+.conseils .cat-nutrition { --acc: #2f8a62; --acc-bg: #e4f3ea; }
+.conseils .cat-sport { --acc: #d9692a; --acc-bg: #fdeee3; }
+.conseils .cat-sommeil { --acc: #6f6bd8; --acc-bg: #eeedfb; }
+.conseils .cat-hydratation { --acc: #2f8fc9; --acc-bg: #e5f2fa; }
+.conseils .cat-gestion-du-stress { --acc: #2a9d8f; --acc-bg: #e2f4f1; }
+.conseils .cat-sante-mentale { --acc: #c56a8e; --acc-bg: #faebf1; }
+.conseils .cat-posture-et-ergonomie { --acc: #8a6d3b; --acc-bg: #f4eee3; }
+.conseils .cat-bien-etre-numerique { --acc: #5d7186; --acc-bg: #eaeff3; }
+.conseils .cat-recuperation { --acc: #3f9a6f; --acc-bg: #e6f4ec; }
+.conseils .cat-hygiene-de-vie { --acc: #a37d22; --acc-bg: #f8f0dc; }
+
+.conseils .cv-banner { margin: 4px 0 18px; border-radius: 16px; overflow: hidden; background: var(--acc-bg); }
+.conseils .cv-banner img, .conseils .cv-banner video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.conseils .cv-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: stretch; margin: 4px 0 14px; }
+.conseils .cv-hero .cv-banner { margin: 0; align-self: start; }
+.conseils .cv-side { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.conseils .cv-side .cv-card { padding: 12px 14px; }
+@media (max-width: 900px) { .conseils .cv-hero { grid-template-columns: 1fr; } }
+.conseils .cv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.conseils .cv-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; background: #fff;
+    border: 1px solid var(--line); border-top: 4px solid var(--acc); border-radius: 16px;
+    box-shadow: 0 3px 14px #21483508; transition: transform .2s, box-shadow .2s;
+}
+.conseils .cv-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px #18432d1c; }
+.conseils .cv-card h4 { margin: 0; font: 600 1.05rem/1.25 var(--display); color: var(--pine); }
+.conseils .cv-sum { margin: 0; color: var(--muted); }
+.conseils .cv-act { display: flex; gap: 10px; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--acc-bg); color: var(--ink); }
+.conseils .cv-act-ico { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--acc); color: #fff; }
+.conseils .cv-act-ico svg { width: 15px; height: 15px; }
+.conseils .cv-act strong { display: block; color: var(--acc); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.conseils .cv-why { margin-top: auto; }
+.conseils .cv-why summary { cursor: pointer; width: fit-content; color: var(--acc); font-weight: 650; font-size: .9rem; list-style: none; }
+.conseils .cv-why summary::-webkit-details-marker { display: none; }
+.conseils .cv-why summary::after { content: " +"; }
+.conseils .cv-why[open] summary::after { content: " −"; }
+.conseils .cv-why p { margin: 8px 0 0; color: var(--muted); font-size: .94rem; }
+@media (prefers-reduced-motion: reduce) { .conseils .cv-card { transition: none; } .conseils .cv-card:hover { transform: none; } }
+.exo-grid .exo-card:nth-of-type(1) .mini-orb { background: radial-gradient(circle at 35% 30%, #8fe0d3, #2a9d8f); box-shadow: 0 0 0 6px #e2f4f1; }
+
+.hydr-ref { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.hydr-ref-item { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.hydr-ref-item span { color: var(--muted); font-size: .82rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
+.hydr-ref-item strong { font: 600 1.35rem/1.1 var(--display); color: var(--pine); }
+.hydr-ref-item small { color: var(--muted); }
+.hydr-ref-item.is-drink { background: #e5f2fa; border-color: #b9dcf0; }
+.hydr-ref-item.is-drink strong { color: #1f6f9f; }
+.hydr-more { margin-top: 10px; }
+.hydr-more summary { cursor: pointer; width: fit-content; color: var(--green); font-weight: 700; }
+.hydr-more p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
+
+/* Même format que la version v4.1 : taille des images, des vidéos et des titres */
+.conseils .cv-hero { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(14px, 3vw, 34px); }
+.conseils .cv-banner img, .conseils .cv-banner video { aspect-ratio: auto; height: clamp(220px, 31vw, 365px); }
+.conseils .cv-card h4 { font: 700 1em/1.55 var(--sans); }
+@media (max-width: 900px) { .conseils .cv-hero { grid-template-columns: 1fr; } }

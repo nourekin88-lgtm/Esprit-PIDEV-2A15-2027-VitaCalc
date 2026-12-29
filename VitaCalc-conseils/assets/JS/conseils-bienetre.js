@@ -114,9 +114,9 @@
       var dormi = sum.profond + sum.leger + sum.paradoxal;
       function pc(v) { return Math.round(v / dormi * 100); }
       statsEl.innerHTML =
-        '<li><i class="dot" style="background:' + STAGES.profond.color + '"></i><span><strong>Sommeil profond · ' + pc(sum.profond) + ' %</strong>Récupération du corps, surtout en début de nuit.</span></li>' +
-        '<li><i class="dot" style="background:' + STAGES.leger.color + '"></i><span><strong>Sommeil léger · ' + pc(sum.leger) + ' %</strong>Transition entre les phases, repos de base.</span></li>' +
-        '<li><i class="dot" style="background:' + STAGES.paradoxal.color + '"></i><span><strong>Sommeil paradoxal · ' + pc(sum.paradoxal) + ' %</strong>Rêves, mémoire et humeur, plus long vers le matin.</span></li>';
+        '<li><i class="dot" data-style="background:' + STAGES.profond.color + '"></i><span><strong>Sommeil profond · ' + pc(sum.profond) + ' %</strong>Récupération du corps, surtout en début de nuit.</span></li>' +
+        '<li><i class="dot" data-style="background:' + STAGES.leger.color + '"></i><span><strong>Sommeil léger · ' + pc(sum.leger) + ' %</strong>Transition entre les phases, repos de base.</span></li>' +
+        '<li><i class="dot" data-style="background:' + STAGES.paradoxal.color + '"></i><span><strong>Sommeil paradoxal · ' + pc(sum.paradoxal) + ' %</strong>Rêves, mémoire et humeur, plus long vers le matin.</span></li>';
     }
 
     function calculer() {
@@ -338,11 +338,14 @@
     }
 
     function gauge(eff) {
+      /* Zones selon l'âge : très court, court, un peu court, cible (mini à maxi), long. */
       var max = 720, pct = Math.min(eff, max) / max * 100;
-      return '<div class="gauge" role="img" aria-label="Durée de sommeil comparée à la cible de 7 à 9 heures">' +
-        '<div class="gauge-bar"><i style="width:' + (240 / max * 100) + '%;background:#d65a5a"></i><i style="width:' + (120 / max * 100) + '%;background:#f08a5d"></i><i style="width:' + (60 / max * 100) + '%;background:#f4c95d"></i><i style="width:' + (120 / max * 100) + '%;background:#2f9e6b"></i><i style="width:' + (180 / max * 100) + '%;background:#8fcf6b"></i></div>' +
-        '<span class="gauge-mark" style="left:' + pct.toFixed(1) + '%"></span>' +
-        '<div class="gauge-scale"><span style="left:0">0 h</span><span style="left:33.3%">4 h</span><span style="left:50%">6 h</span><span style="left:58.3%">7 h</span><span style="left:75%">9 h</span><span style="left:100%">12 h</span></div></div>';
+      var zones = [[0, 240, '#d65a5a'], [240, 360, '#f08a5d'], [360, C.mini, '#f4c95d'], [C.mini, C.maxi, '#2f9e6b'], [C.maxi, max, '#8fcf6b']];
+      var marks = [0, 240, 360, C.mini, C.maxi, max];
+      return '<div class="gauge" role="img" aria-label="Durée de sommeil comparée à la cible de ' + esc(C.plage) + '">' +
+        '<div class="gauge-bar">' + zones.map(function (z) { return '<i data-style="width:' + ((z[1] - z[0]) / max * 100).toFixed(2) + '%;background:' + z[2] + '"></i>'; }).join('') + '</div>' +
+        '<span class="gauge-mark" data-style="left:' + pct.toFixed(1) + '%"></span>' +
+        '<div class="gauge-scale">' + marks.map(function (m) { return '<span data-style="left:' + (m / max * 100).toFixed(1) + '%">' + (m / 60) + ' h</span>'; }).join('') + '</div></div>';
     }
 
     function analyse(opts) {
@@ -362,8 +365,8 @@
       qs(root, '[data-verdict]').innerHTML =
         '<div class="verdict-main verdict-' + etat[1] + '"><strong>' + dur(eff) + '</strong><span>de sommeil effectif · ' + etat[0] + '</span></div>' +
         '<ul class="verdict-stats">' +
-        '<li><strong>' + complets + '</strong><span>cycle' + (complets > 1 ? 's' : '') + ' complet' + (complets > 1 ? 's' : '') + ' <small>sur 5 conseillés</small></span></li>' +
-        '<li><strong>' + ecart + '</strong><span>par nuit <small>vs cible 7 h 30</small></span></li>' +
+        '<li><strong>' + complets + '</strong><span>cycle' + (complets > 1 ? 's' : '') + ' complet' + (complets > 1 ? 's' : '') + ' <small>sur ' + cfg.recommande + ' conseillés</small></span></li>' +
+        '<li><strong>' + ecart + '</strong><span>par nuit <small>vs cible ' + dur(C.cible) + '</small></span></li>' +
         '<li><strong>' + (deficit > 0 ? '−' + dur(deficit * 7) : '0 h 00') + '</strong><span>par semaine <small>de dette de sommeil</small></span></li></ul>' + gauge(eff);
       qs(root, '[data-timeline]').innerHTML = timeline(c, total, pl.bt, vise);
 
@@ -382,7 +385,7 @@
       var good = ['Vous suivez votre sommeil : mesurer est déjà le premier pas pour l’améliorer.'];
       if (norm(c) >= 1260 || norm(c) <= 30) good.push('Votre heure de coucher (' + hm(c) + ') reste raisonnable : c’est un vrai point d’appui pour la suite.');
       if (Math.abs(diff(c, pl.bt)) <= 45) good.push('Votre coucher est proche du coucher idéal pour un lever à ' + hm(vise) + ' (' + hm(pl.bt) + ').');
-      if (eff >= C.mini && eff <= C.maxi) good.push('Votre durée de sommeil est dans la cible de 7 à 9 heures.');
+      if (eff >= C.mini && eff <= C.maxi) good.push('Votre durée de sommeil est dans la cible de ' + C.plage + ' (' + C['public'] + ').');
       if (seen || opts.habitsKnown) {
         var bons = { ecrans: 'Vous évitez les écrans avant de dormir.', cafeine: 'Vous limitez la caféine l’après-midi.', horaires: 'Vos horaires sont réguliers.',
           stress: 'Votre esprit se calme le soir.', chambre: 'Votre chambre est propice au sommeil.', reveils: 'Vous dormez sans réveil nocturne.', sieste: 'Vous ne faites pas de longue sieste.', repas: 'Vous dînez léger et assez tôt.', travail: 'Vous arrêtez le travail avant la nuit.' };
@@ -404,6 +407,13 @@
       var html = tips.slice(0, 4).map(tipCard).join('');
       if (tips.length > 4) html += '<details class="coach-more"><summary>Voir ' + (tips.length - 4) + ' autre' + (tips.length > 5 ? 's' : '') + ' conseil' + (tips.length > 5 ? 's' : '') + '</summary>' + tips.slice(4).map(tipCard).join('') + '</details>';
       qs(root, '[data-tips]').innerHTML = html;
+      var synth = qs(root, '[data-synth]');
+      if (synth) {
+        qs(synth, '[data-chip-ok]').textContent = good.length + (good.length > 1 ? ' points forts' : ' point fort');
+        qs(synth, '[data-chip-todo]').textContent = tips.length + (tips.length > 1 ? ' à améliorer' : ' à améliorer');
+        qs(synth, '[data-first]').textContent = tips[0][0];
+        synth.hidden = false;
+      }
 
       /* Plan progressif */
       var intro = qs(root, '[data-plan-intro]'), list = qs(root, '[data-plan]');
@@ -417,7 +427,7 @@
           var last = k === pl.rows.length - 1, jours = k === 0 ? 'Aujourd’hui' : 'Jours ' + ((k - 1) * C.jours + 1) + ' à ' + (k * C.jours);
           return '<li class="coach-step' + (last ? ' is-goal' : '') + '"><span class="step-n">' + (k === 0 ? 'Départ' : last ? 'Objectif' : 'Étape ' + k) + '</span><span class="step-days">' + jours + '</span>' +
             '<span class="step-h">Coucher <b>' + hm(row.c) + '</b> · Réveil <b>' + hm(row.r) + '</b></span>' +
-            '<span class="step-d"><i style="width:' + Math.min(100, row.d / 600 * 100).toFixed(0) + '%"></i><em>' + dur(row.d) + '</em></span></li>';
+            '<span class="step-d"><i data-style="width:' + Math.min(100, row.d / 600 * 100).toFixed(0) + '%"></i><em>' + dur(row.d) + '</em></span></li>';
         }).join('');
       }
 

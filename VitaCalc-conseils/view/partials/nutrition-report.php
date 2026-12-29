@@ -169,6 +169,10 @@ if ($bmiGauge) {
                     </div>
                 <?php endif; ?>
             </article>
+        </div>
+    </div>
+
+    <div class="report-macros<?= $macros === [] ? ' report-macros--solo' : '' ?>">
             <?php if ($macros !== []): ?>
                 <article class="plan-metric macro-card">
                     <h3>Répartition de l’énergie</h3>
@@ -189,14 +193,10 @@ if ($bmiGauge) {
                             <?php endforeach; ?>
                         </ul>
                     </div>
-                    <p class="chart-caption">Calculée sur le milieu des fourchettes ci-dessous.</p>
+                    <p class="chart-caption">Calculée sur le milieu des fourchettes ci-contre.</p>
                 <p class="chart-insight"><?= icon('leaf', 15) ?> <?= e($topMacro) ?></p>
                 </article>
             <?php endif; ?>
-        </div>
-    </div>
-
-    <div class="report-macros report-macros--solo">
 
         <div class="plan-metrics report-nutrients">
             <?php foreach ($nutrients as [$name, $symbol, $tone, $value, $detail]): ?>

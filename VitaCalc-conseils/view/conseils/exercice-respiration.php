@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=5">
+<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=9">
 <div class="conseils exo-page exo-respiration" data-exercice="respiration" data-user="<?= e($utilisateur) ?>" data-state="idle" data-config="<?= e(json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) ?>">
     <a class="back-link" href="<?= e(route('conseils')) ?>"><?= icon('back', 18) ?> Retour aux conseils</a>
 
@@ -8,6 +8,22 @@
     </header>
 
     <noscript><p class="notice">Cet exercice a besoin de JavaScript.</p></noscript>
+
+    <section class="breath-compare" aria-label="Choisir sa méthode de respiration">
+        <article class="bc-card bc-carree">
+            <span class="bc-tag">Effet rapide · 2 min</span>
+            <h2>Respiration carrée <small>4 · 4 · 4 · 4</small></h2>
+            <p><strong>C’est quoi ?</strong> Quatre temps égaux : inspirer, retenir, expirer, retenir.</p>
+            <p><strong>Pour quoi ?</strong> Retrouver calme et concentration avant une épreuve ou un moment tendu.</p>
+        </article>
+        <article class="bc-card bc-coherence">
+            <span class="bc-tag">Rythme lent · 5 min</span>
+            <h2>Cohérence cardiaque <small>4 · 6</small></h2>
+            <p><strong>C’est quoi ?</strong> Inspirer 4 secondes, expirer 6 : environ 6 respirations par minute.</p>
+            <p><strong>Pour quoi ?</strong> Apaiser progressivement, à pratiquer un peu plus longtemps.</p>
+        </article>
+        <p class="bc-diff"><strong>La différence :</strong> la carrée ajoute des pauses et se fait en 2 minutes ; la cohérence cardiaque est continue, sans pause, et dure 5 minutes ou plus.</p>
+    </section>
 
     <section class="exo-panel" aria-label="Exercice de respiration">
         <div class="v-idle">
@@ -72,4 +88,4 @@
         </div>
     </section>
 </div>
-<script src="assets/JS/conseils-exercices.js?v=5" defer></script>
+<script src="assets/JS/conseils-exercices.js?v=7" defer></script>

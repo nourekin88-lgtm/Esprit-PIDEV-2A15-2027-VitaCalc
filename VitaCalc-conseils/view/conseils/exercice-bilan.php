@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=5">
+<link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=9">
 <div class="conseils exo-page exo-bilan" data-exercice="bilan" data-user="<?= e($utilisateur) ?>" data-config="<?= e(json_encode($config, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)) ?>">
     <a class="back-link" href="<?= e(route('conseils')) ?>"><?= icon('back', 18) ?> Retour aux conseils</a>
 
@@ -33,5 +33,5 @@
         <p class="mood-note">Toutes les données restent dans votre navigateur, sur cet appareil. Rien n’est enregistré en base de données.</p>
     </section>
 </div>
-<script src="assets/JS/conseils-exercices.js?v=5" defer></script>
-<script src="assets/JS/conseils-bilan.js?v=1" defer></script>
+<script src="assets/JS/conseils-exercices.js?v=7" defer></script>
+<script src="assets/JS/conseils-bilan.js?v=2" defer></script>

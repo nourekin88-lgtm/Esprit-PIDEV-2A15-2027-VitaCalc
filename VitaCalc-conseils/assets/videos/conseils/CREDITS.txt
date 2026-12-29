@@ -1,0 +1,10 @@
+Vidéos décoratives du module Conseil (extraits de 6 s, Full HD, sans son, tirés des vidéos gratuites choisies par l'équipe).
+Pour chaque fichier, renseigner le site, l'auteur et le lien d'origine, et vérifier la licence.
+
+sommeil-coucher.mp4      source : Person sleeping peacefully in bed.mp4       site/auteur/lien : à compléter
+nutrition-assiette.mp4   source : Serving healthy meal close up.mp4           site/auteur/lien : à compléter
+sport-musculation.mp4    source : lifting weight.mp4                          site/auteur/lien : à compléter
+stress-etudiant.mp4      source : Stressed student working at desk.mp4        site/auteur/lien : à compléter
+repos-yoga.mp4           source : Person relaxing on yoga mat.mp4             site/auteur/lien : à compléter
+
+Chaque .webp est l'image de remplacement (première image du clip).

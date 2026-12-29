@@ -5,6 +5,12 @@ require_once __DIR__ . '/../model/conseils/CategorieConseil.php';
 require_once __DIR__ . '/../model/conseils/Conseil.php';
 require_once __DIR__ . '/../model/conseils/MoteurConseils.php';
 require_once __DIR__ . '/../model/conseils/ExercicesBienEtre.php';
+require_once __DIR__ . '/../model/conseils/ReperesSante.php';
+require_once __DIR__ . '/../model/conseils/ContexteBienEtre.php';
+require_once __DIR__ . '/../model/conseils/ReferentielCiblage.php';
+require_once __DIR__ . '/../model/conseils/DeductionCiblage.php';
+require_once __DIR__ . '/../model/conseils/SelecteurConseils.php';
+require_once __DIR__ . '/../model/conseils/InstallationConseils.php';
 
 final class ConseilController extends Controller
 {
@@ -21,16 +27,40 @@ final class ConseilController extends Controller
         'hygiene-de-vie' => ['hygiene.webp', 'Les petites habitudes d’aujourd’hui font la santé de demain !'],
     ];
 
+    /** Petites vidéos décoratives (assets/videos/conseils/) : catégorie => nom du fichier, sans extension. */
+    private const VIDEOS = [
+        'nutrition' => 'nutrition-assiette',
+        'sport' => 'sport-musculation',
+        'sommeil' => 'sommeil-coucher',
+        'gestion-du-stress' => 'stress-etudiant',
+        'recuperation' => 'repos-yoga',
+    ];
+
     public function index(string $method): void
     {
         $currentPage = 'conseils';
         $title = 'Conseils bien-être';
         $conseilsPage = true;
         $selfUrl = route($currentPage);
+        // Nouveaux conseils du référentiel : installés une seule fois par base, sans toucher à la structure.
+        InstallationConseils::installerSansBloquer();
         $profil = self::profilConnecte();
         $objectifProfil = MoteurConseils::objectifDepuisProfil($profil);
         if ($method === 'POST') {
             $action = input($_POST, 'action');
+            if ($action === 'journal') {
+                // Signaux calculés dans le navigateur : vérifiés, puis gardés en session seulement (jamais en base).
+                $brut = mb_substr(input($_POST, 'journal'), 0, 4000);
+                $donnees = ContexteBienEtre::validerJournal($brut);
+                if ($donnees !== null) {
+                    $_SESSION['conseils_journal'] = ['proprietaire' => self::proprietaire(), 'expire' => time() + 86400,
+                        'brut' => $brut, 'donnees' => $donnees];
+                }
+                header('Content-Type: application/json; charset=UTF-8');
+                http_response_code($donnees === null ? 422 : 200);
+                echo json_encode(['ok' => $donnees !== null]);
+                return;
+            }
             if ($action === 'reinitialiser') {
                 unset($_SESSION['conseils_questionnaire'], $_SESSION['conseils_erreur']);
                 header('Location: ' . $selfUrl . '#personnaliser', true, 303);
@@ -64,28 +94,32 @@ final class ConseilController extends Controller
         $cartes = MoteurConseils::recommander($questionnaire, $objectifProfil, array_keys($categories));
         $recommandes = array_keys($cartes);
         $contexte = self::contexteNutrition();
-        $eau = ExercicesBienEtre::objectifEau($contexte['profil'], $contexte['activite']);
         $utilisateur = (string) (nutritionProfileId() ?? siteClientId() ?? 'anon');
+        $journal = self::journalSession();
+
+        // Moteur de personnalisation : profil (lecture seule) + questionnaire + signaux du journal.
+        $ctx = ContexteBienEtre::construire($contexte['profil'], $contexte['objectif'], $contexte['activiteChoisie'],
+            $questionnaire, $journal['donnees'] ?? null, $utilisateur);
+        $selection = SelecteurConseils::selectionner($categories, $cartes, $ctx);
+        $conseilsPerso = $selection['conseils'];
+        $noticePerso = $selection['notice'];
+        $resumeJournal = $ctx->resume();
+        $eau = ExercicesBienEtre::objectifEau($contexte['profil'], $contexte['activiteChoisie']);
+        $configJournal = self::configJournal($ctx, $eau, $utilisateur, (string) ($journal['brut'] ?? ''));
+
         $exercices = [
-            'respiration' => in_array('gestion-du-stress', $recommandes, true),
-            'hydratation' => in_array('hydratation', $recommandes, true),
-            'posture' => in_array('posture-et-ergonomie', $recommandes, true),
-            'sommeil' => in_array('sommeil', $recommandes, true),
+            'respiration' => in_array('gestion-du-stress', $recommandes, true) || $ctx->a('stress_recurrent') || $ctx->a('stress_eleve'),
+            'hydratation' => in_array('hydratation', $recommandes, true) || $ctx->a('eau_faible'),
+            'posture' => in_array('posture-et-ergonomie', $recommandes, true) || $ctx->a('longues_journees'),
+            'sommeil' => in_array('sommeil', $recommandes, true) || $ctx->a('sommeil_court') || $ctx->a('sommeil_irregulier') || $ctx->a('reveil_precoce'),
             'relaxation' => in_array('recuperation', $recommandes, true),
-            'humeur' => in_array('sante-mentale', $recommandes, true),
+            'humeur' => in_array('sante-mentale', $recommandes, true) || $ctx->a('humeur_basse'),
         ];
         $categories = array_replace(array_fill_keys(array_merge($recommandes, array_keys($categories)), null), $categories);
-
-        $conseilsPerso = [];
-        foreach ($recommandes as $slug) {
-            $cat = $categories[$slug];
-            if ($cat['conseils'] !== []) {
-                $conseilsPerso[] = [
-                    'slug' => $slug, 'label' => $cat['label'], 'image' => $cat['image'], 'nb' => count($cat['conseils']),
-                    'raisons' => $cartes[$slug]['raisons'],
-                ] + $cat['conseils'][0];
-            }
+        foreach ($conseilsPerso as &$c) {
+            $c['nb'] = count($categories[$c['slug']]['conseils']);
         }
+        unset($c);
         $resume = [];
         $objectif = $objectifProfil ?? $questionnaire['objectif'] ?? null;
         if ($objectif !== null && $objectif !== 'aucun') {
@@ -95,10 +129,21 @@ final class ConseilController extends Controller
             $resume[] = 'Priorité · ' . MoteurConseils::ASPECTS[$questionnaire['aspect']];
             $resume[] = 'Sommeil · ' . MoteurConseils::NIVEAUX_SOMMEIL[$questionnaire['sommeil']];
             $resume[] = 'Stress · ' . MoteurConseils::NIVEAUX_STRESS[$questionnaire['stress']];
+            if (($questionnaire['situation'] ?? null) !== null && $questionnaire['situation'] !== 'autre') {
+                $resume[] = MoteurConseils::SITUATIONS[$questionnaire['situation']];
+            }
+        }
+        foreach ($resumeJournal as $r) {
+            if (str_contains($r, 'journal')) {
+                $resume[] = $r;
+            }
+        }
+        if ($contexte['activiteChoisie'] !== null) {
+            $resume[] = ContexteBienEtre::ACTIVITES[$contexte['activiteChoisie']];
         }
         $resumeProfil = $profil === null ? [] : [
             $profil['age'] . ' ans', ProfileController::GENDERS[$profil['genre']] ?? $profil['genre'],
-            rtrim(rtrim(number_format((float) $profil['poids'], 1, ',', ''), '0'), ',') . ' kg', $profil['taille'] . ' cm',
+            rtrim(rtrim(number_format((float) $profil['poids'], 1, ',', ''), '0'), ',') . ' kg', rtrim(rtrim(number_format((float) $profil['taille'], 1, ',', ''), '0'), ',') . ' cm',
         ];
         $erreurFormulaire = isset($_SESSION['conseils_erreur']);
         unset($_SESSION['conseils_erreur']);
@@ -106,7 +151,44 @@ final class ConseilController extends Controller
 
         $this->render('conseils/catalogue', compact('title', 'currentPage', 'conseilsPage', 'selfUrl', 'categories',
             'q', 'recherche', 'questionnaire', 'objectifProfil', 'recommandes', 'conseilsPerso', 'resume', 'resumeProfil',
-            'ouvrirFormulaire', 'erreurFormulaire', 'eau', 'exercices', 'utilisateur'));
+            'ouvrirFormulaire', 'erreurFormulaire', 'eau', 'exercices', 'utilisateur', 'noticePerso', 'configJournal'));
+    }
+
+    private static function ageProfil(array $contexte): ?int
+    {
+        return isset($contexte['profil']['age']) ? (int) $contexte['profil']['age'] : null;
+    }
+
+    /** Propriétaire des données de session du module : le compte connecté (un autre compte ne lit jamais ses signaux). */
+    private static function proprietaire(): string
+    {
+        return (string) (nutritionProfileId() ?? siteClientId() ?? (isAdmin() ? 'admin' : 'anon'));
+    }
+
+    /** Signaux du journal gardés en session, s'ils appartiennent au compte connecté et datent de moins de 24 h. */
+    private static function journalSession(): ?array
+    {
+        $j = $_SESSION['conseils_journal'] ?? null;
+        if (!is_array($j) || ($j['proprietaire'] ?? null) !== self::proprietaire() || ($j['expire'] ?? 0) < time()) {
+            unset($_SESSION['conseils_journal']);
+            return null;
+        }
+        return $j;
+    }
+
+    /** Ce dont le script du journal a besoin pour calculer les signaux dans le navigateur. */
+    private static function configJournal(ContexteBienEtre $ctx, array $eau, string $utilisateur, string $brut): array
+    {
+        $tension = [];
+        foreach (ExercicesBienEtre::configHumeur([])['emotions'] as $cle => $m) {
+            if ($m['famille'] === 'tension') {
+                $tension[] = $cle;
+            }
+        }
+        return [
+            'user' => $utilisateur, 'sommeilMini' => ReperesSante::sommeil($ctx->age)['mini'], 'latence' => 15,
+            'eauObjectif' => (int) $eau['verres'], 'tension' => $tension, 'etat' => $brut,
+        ];
     }
 
     /** Exercices guidés (respiration, hydratation, posture, sommeil, relaxation, humeur) et bilan mensuel. */
@@ -134,7 +216,7 @@ final class ConseilController extends Controller
         }
         if ($exercice === 'sommeil') {
             $title = 'Rythme de sommeil';
-            $config = ExercicesBienEtre::configSommeil();
+            $config = ExercicesBienEtre::configSommeil(self::ageProfil($contexte));
             $config['urls'] = self::urlsExercices();
             $config['exercices'] = ExercicesBienEtre::EXERCICES;
             $this->render('conseils/exercice-sommeil', compact('title', 'currentPage', 'conseilsPage', 'config', 'utilisateur'));
@@ -155,15 +237,15 @@ final class ConseilController extends Controller
         }
         if ($exercice === 'bilan') {
             $title = 'Mon bilan du mois';
-            $eau = ExercicesBienEtre::objectifEau($contexte['profil'], $contexte['activite']);
-            $config = ExercicesBienEtre::configBilan($eau, self::categories());
+            $eau = ExercicesBienEtre::objectifEau($contexte['profil'], $contexte['activiteChoisie']);
+            $config = ExercicesBienEtre::configBilan($eau, self::categories(), self::ageProfil($contexte));
             $config['urls'] = self::urlsExercices();
             $this->render('conseils/exercice-bilan', compact('title', 'currentPage', 'conseilsPage', 'config', 'utilisateur'));
             return;
         }
         if ($exercice === 'hydratation') {
             $title = 'Défi hydratation';
-            $eau = ExercicesBienEtre::objectifEau($contexte['profil'], $contexte['activite']);
+            $eau = ExercicesBienEtre::objectifEau($contexte['profil'], $contexte['activiteChoisie']);
             $perso = $eau['personnalise'];
             $this->render('conseils/exercice-hydratation', compact('title', 'currentPage', 'conseilsPage', 'eau', 'perso', 'utilisateur'));
             return;
@@ -188,7 +270,7 @@ final class ConseilController extends Controller
         if ($contexte !== null) {
             return $contexte;
         }
-        $contexte = ['profil' => null, 'objectif' => '', 'activite' => NutritionPlan::DEFAULT_ACTIVITY];
+        $contexte = ['profil' => null, 'objectif' => '', 'activite' => NutritionPlan::DEFAULT_ACTIVITY, 'activiteChoisie' => null];
         $id = nutritionProfileId();
         if ($id !== null) {
             $pdo = database();
@@ -196,7 +278,7 @@ final class ConseilController extends Controller
             if ($profil !== null) {
                 $choix = (new NutritionPlanRepository($pdo))->choice($id);
                 $contexte = ['profil' => $profil, 'objectif' => (string) ($choix['objectif'] ?? ''),
-                    'activite' => $choix['activite'] ?? NutritionPlan::DEFAULT_ACTIVITY];
+                    'activite' => $choix['activite'] ?? NutritionPlan::DEFAULT_ACTIVITY, 'activiteChoisie' => $choix['activite'] ?? null];
             }
         }
         return $contexte;
@@ -218,6 +300,14 @@ final class ConseilController extends Controller
         return $profil;
     }
 
+    /** Nom de la vidéo d'une catégorie, seulement si le MP4 et son image de remplacement existent. */
+    private static function video(string $cle): ?string
+    {
+        $nom = self::VIDEOS[$cle] ?? null;
+        $dossier = __DIR__ . '/../assets/videos/conseils/';
+        return $nom !== null && is_file($dossier . $nom . '.mp4') && is_file($dossier . $nom . '.webp') ? $nom : null;
+    }
+
     private static function categories(): array
     {
         $categories = [];
@@ -230,12 +320,17 @@ final class ConseilController extends Controller
             }
             $parId[$cat->id] = $cle;
             $categories[$cle] = ['label' => $cat->nom, 'description' => $cat->description,
-                'image' => $image, 'message' => $message, 'conseils' => []];
+                'image' => $image, 'message' => $message, 'video' => self::video($cle), 'conseils' => []];
         }
+        $aujourdhui = date('Y-m-d');
         foreach (Conseil::all() as $conseil) {
+            if ((string) $conseil->datePublication > $aujourdhui) {
+                continue;   // conseil programmé : visible à partir de sa date de publication
+            }
             $cle = $parId[$conseil->idCategorie] ?? null;
             if ($cle !== null) {
-                $categories[$cle]['conseils'][] = ['titre' => $conseil->titre, 'contenu' => $conseil->contenu];
+                $categories[$cle]['conseils'][] = ['id' => $conseil->id, 'titre' => $conseil->titre, 'contenu' => $conseil->contenu,
+                    'date' => $conseil->datePublication];
             }
         }
         return $categories;

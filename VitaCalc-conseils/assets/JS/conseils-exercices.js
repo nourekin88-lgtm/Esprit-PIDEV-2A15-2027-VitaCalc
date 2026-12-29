@@ -78,7 +78,26 @@
     j[day][type] = (j[day][type] || 0) + 1;
     save(key, JSON.stringify(j));
   }
-  window.VitaExo = { confetti: confetti, read: read, save: save, pad: pad, dayKey: dayKey, getJson: getJson, logActivity: logActivity };
+  /* ---------- Styles calculés compatibles avec la politique de sécurité (CSP) du site ----------
+     La CSP « default-src 'self' » bloque les attributs style="…" écrits dans le HTML. Les scripts du module
+     écrivent donc data-style="…", et ce bloc l'applique par l'API CSSOM (element.style), qui reste autorisée. */
+  function applyStyles(scope) {
+    if (!scope || !scope.querySelectorAll) return;
+    var list = scope.matches && scope.matches('[data-style]') ? [scope] : [];
+    Array.prototype.push.apply(list, scope.querySelectorAll('[data-style]'));
+    list.forEach(function (el) {
+      el.style.cssText += ';' + el.getAttribute('data-style');
+      el.removeAttribute('data-style');
+    });
+  }
+  applyStyles(document);
+  if (window.MutationObserver) {
+    new MutationObserver(function (records) {
+      records.forEach(function (r) { Array.prototype.forEach.call(r.addedNodes, function (n) { if (n.nodeType === 1) applyStyles(n); }); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  window.VitaExo = { confetti: confetti, read: read, save: save, pad: pad, dayKey: dayKey, getJson: getJson, logActivity: logActivity, applyStyles: applyStyles };
 
 
   /* ---------- Rappel de pause posture ----------

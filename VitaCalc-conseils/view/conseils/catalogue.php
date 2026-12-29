@@ -1,4 +1,19 @@
 <?php
+
+/** Découpe un conseil en : résumé visible, action « À essayer » et détail replié (« Pourquoi ce conseil ? »). */
+$decouperConseil = static function (string $contenu): array {
+    $morceaux = preg_split('/\s*À essayer\s*:\s*/u', trim($contenu), 2);
+    $pourquoi = trim((string) $morceaux[0]);
+    $action = trim((string) ($morceaux[1] ?? ''));
+    if ($action !== '') {
+        return ['', $action, $pourquoi];
+    }
+    if (mb_strlen($pourquoi) > 130 && preg_match('/^(.{30,}?[.!?])\s+(.+)$/us', $pourquoi, $m)) {
+        return [$m[1], '', $m[2]];
+    }
+    return [$pourquoi, '', ''];
+};
+
 $h = 'e';
 
 // Petites icônes des choix du questionnaire
@@ -6,6 +21,8 @@ $icones = [
     'prise-de-masse' => '💪', 'perte-de-poids' => '🔥', 'maintien' => '⚖️', 'endurance' => '🏃', 'aucun' => '🙂',
     'nutrition' => '🥗', 'sport' => '🏋️', 'sommeil' => '🌙', 'hydratation' => '💧', 'gestion-du-stress' => '🧘',
     'bon' => '😊', 'moyen' => '😐', 'mauvais' => '😫', 'faible' => '😌', 'eleve' => '😰',
+    'etudiant' => '🎓', 'examens' => '📝', 'salarie' => '💼', 'autre' => '🙂',
+    'moins4' => '🕐', '4a8' => '🕗', 'plus8' => '🕛', 'moins2' => '📵', '2a4' => '📱', 'plus4' => '📲',
 ];
 
 // Les étapes du questionnaire : titre + questions [champ, intitulé, choix]
@@ -18,8 +35,15 @@ $etapes[] = [
     ['sommeil', 'Comment évaluez-vous actuellement votre sommeil ?', MoteurConseils::NIVEAUX_SOMMEIL],
     ['stress',  'Comment évaluez-vous votre niveau de stress ?',      MoteurConseils::NIVEAUX_STRESS],
 ];
+// Étape facultative : elle affine surtout les conseils de gestion du stress, du sommeil et des écrans.
+$etapes[] = [
+    ['situation', 'Quelle est votre situation ?', MoteurConseils::SITUATIONS, true],
+    ['temps', 'Combien de temps travaillez-vous ou étudiez-vous par jour ?', MoteurConseils::TEMPS_TRAVAIL, true],
+    ['ecrans', 'Combien de temps passez-vous devant les écrans hors travail ?', MoteurConseils::TEMPS_ECRAN, true],
+];
+$typeCarte = ['personnalise' => 'Personnalisé pour vous', 'general' => 'Conseil général'];
 ?>
-  <link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=5">
+  <link rel="stylesheet" href="assets/CSS/styleConseilsExercices.css?v=9">
   <div class="conseils">
     <header class="page-heading">
       <h1><?= e($title) ?></h1>
@@ -100,17 +124,20 @@ $etapes[] = [
               <?php endif; ?>
 
               <?php foreach ($etapes as $i => $questions): ?>
-                <div class="step">
+                <div class="step"<?= ($questions[0][3] ?? false) ? ' data-facultatif' : '' ?>>
+                  <?php if ($questions[0][3] ?? false): ?>
+                    <p class="profil-note"><strong>Votre quotidien</strong> · facultatif : répondez seulement à ce qui vous concerne, ou passez directement.</p>
+                  <?php endif; ?>
                   <?php if ($i === 0 && $objectifProfil): ?>
                     <p class="profil-note">Votre objectif physique est déjà dans votre profil : <strong><?= $h(MoteurConseils::OBJECTIFS[$objectifProfil]) ?></strong>.</p>
                   <?php endif; ?>
-                  <?php foreach ($questions as [$champ, $intitule, $choix]): ?>
+                  <?php foreach ($questions as $question): [$champ, $intitule, $choix] = $question; $facultatif = $question[3] ?? false; ?>
                     <fieldset class="q">
                       <legend><?= $h($intitule) ?></legend>
                       <div class="opts">
                         <?php foreach ($choix as $valeur => $libelle): ?>
                           <label class="opt">
-                            <input type="radio" name="<?= $champ ?>" value="<?= $h($valeur) ?>" required
+                            <input type="radio" name="<?= $champ ?>" value="<?= $h($valeur) ?>"<?= $facultatif ? '' : ' required' ?>
                                    <?= ($questionnaire[$champ] ?? null) === $valeur ? 'checked' : '' ?>>
                             <span class="opt-card">
                               <span class="opt-ico" aria-hidden="true"><?= $icones[$valeur] ?? '•' ?></span>
@@ -137,9 +164,11 @@ $etapes[] = [
         </section>
         <?php endif; ?>
 
-        <?php if ($conseilsPerso !== [] || $questionnaire !== null): ?>
-          <!-- Conseils personnalisés -->
-          <section class="mes-conseils" id="recommandations" aria-labelledby="mc-titre">
+        <?php $afficherPerso = $conseilsPerso !== [] || $questionnaire !== null; ?>
+          <!-- Conseils personnalisés (le script du journal peut actualiser cette section) -->
+          <section class="mes-conseils" id="recommandations" aria-labelledby="mc-titre"<?= $afficherPerso ? '' : ' hidden' ?>
+                   data-journal="<?= e(json_encode($configJournal, JSON_UNESCAPED_UNICODE)) ?>" data-csrf="<?= e(csrfToken()) ?>"
+                   data-url="<?= e($selfUrl) ?>">
             <div class="mc-head">
               <span class="tile-icon" aria-hidden="true"><?= icon('check', 22) ?></span>
               <div>
@@ -153,26 +182,46 @@ $etapes[] = [
               </div>
             </div>
 
+            <?php if ($noticePerso): ?>
+              <p class="mc-notice" role="note"><?= icon('alert', 18) ?> <span><?= $h($noticePerso) ?></span></p>
+            <?php endif; ?>
+
             <?php if ($conseilsPerso === []): ?>
               <p class="mc-intro">Explorez les catégories ci-dessous pour choisir vos conseils.</p>
             <?php endif; ?>
 
             <div class="adv-grid">
               <?php foreach ($conseilsPerso as $c): ?>
-                <article class="adv-card">
-                  <?php if ($c['image']): ?>
-                    <div class="adv-img">
-                      <img src="assets/imges/conseils/<?= $h($c['image']) ?>" alt="" loading="lazy">
-                    </div>
-                  <?php endif; ?>
+                <article class="adv-card adv-cat-<?= e($c['slug']) ?> adv-<?= e($c['type']) ?>" data-conseil-id="<?= (int) $c['id'] ?>">
                   <div class="adv-body">
-                    <span class="adv-chip"><?= $h($c['label']) ?></span>
+                    <div class="adv-top">
+                      <span class="adv-chip"><?= $h($c['label']) ?></span>
+                      <span class="adv-type"><?= $h($typeCarte[$c['type']]) ?></span>
+                    </div>
                     <h3><?= $h($c['titre']) ?></h3>
-                    <p><?= $h($c['contenu']) ?></p>
-                    <p class="adv-reason"><?= e(implode(' · ', $c['raisons'])) ?></p>
-                    <a class="adv-link" href="#panel-<?= e($c['slug']) ?>" data-goto="<?= e($c['slug']) ?>">
-                      Voir les <?= (int) $c['nb'] ?> conseils →
-                    </a>
+                    <p class="adv-text"><?= $h($c['texte']) ?></p>
+                    <?php if ($c['action']): ?>
+                      <p class="adv-action"><span class="adv-action-ico" aria-hidden="true"><?= icon('target', 18) ?></span>
+                        <span><strong>À essayer</strong><?= $h($c['action']) ?></span></p>
+                    <?php endif; ?>
+                    <?php if ($c['repere']): ?>
+                      <p class="adv-repere"><?= $h($c['repere']) ?></p>
+                    <?php endif; ?>
+                    <?php if ($c['raisons']): ?>
+                      <details class="adv-why">
+                        <summary>Pourquoi ce conseil ?</summary>
+                        <ul><?php foreach ($c['raisons'] as $r): ?><li><?= $h($r) ?></li><?php endforeach; ?></ul>
+                      </details>
+                    <?php endif; ?>
+                    <div class="adv-foot">
+                      <div class="adv-feedback" hidden>
+                        <button type="button" class="adv-fb" data-feedback="fait"><?= icon('check', 15) ?> Déjà appliqué</button>
+                        <button type="button" class="adv-fb" data-feedback="non"><?= icon('close', 15) ?> Pas pour moi</button>
+                      </div>
+                      <a class="adv-link" href="#panel-<?= e($c['slug']) ?>" data-goto="<?= e($c['slug']) ?>">
+                        Voir les <?= (int) $c['nb'] ?> conseils →
+                      </a>
+                    </div>
                   </div>
                 </article>
               <?php endforeach; ?>
@@ -188,13 +237,12 @@ $etapes[] = [
                 </form>
               <?php endif; ?>
             </div>
+            <p class="mc-note">Repères généraux, non médicaux. Votre journal (eau, sommeil, humeur, exercices) reste dans ce navigateur :
+              seuls des signaux résumés servent à choisir vos conseils, le temps de votre session.</p>
           </section>
 
-          
-        <?php endif; ?>
-
           <!-- Exercices guidés -->
-          <section class="exo-section" aria-labelledby="exo-titre">
+          <section class="exo-section" id="exercices-guides" aria-labelledby="exo-titre">
             <h2 class="section-title" id="exo-titre">Exercices guidés</h2>
             <a class="bilan-banner" href="<?= e(route('conseils', ['exercice' => 'bilan'])) ?>">
               <span class="mini-ico" aria-hidden="true"><?= icon('trend-up', 30) ?></span>
@@ -262,7 +310,7 @@ $etapes[] = [
             </div>
           </section>
 
-      <h2 class="section-title">Explorer toutes les catégories</h2>
+      <h2 class="section-title" id="categories">Explorer toutes les catégories</h2>
       <div class="tabs" hidden role="tablist" aria-label="Catégories de conseils">
         <?php $first = true; foreach ($categories as $key => $cat): ?>
           <button class="tab<?= $first ? ' is-active' : '' ?>" type="button" role="tab" id="tab-<?= $key ?>"
@@ -272,29 +320,52 @@ $etapes[] = [
       </div>
 
       <?php $first = true; foreach ($categories as $key => $cat): ?>
-        <section class="panel" id="panel-<?= $key ?>" role="tabpanel" aria-labelledby="tab-<?= $key ?>">
+        <section class="panel cat-<?= e($key) ?>" id="panel-<?= $key ?>" role="tabpanel" aria-labelledby="tab-<?= $key ?>">
           <header class="conseil-panel-heading">
             <h3><?= e($cat['label']) ?></h3>
             <?php if ($cat['description']): ?><p><?= e($cat['description']) ?></p><?php endif; ?>
           </header>
-          <div class="panel-body<?= $cat['image'] ? '' : ' sans-photo' ?>">
-            <?php if ($cat['image']): ?>
-              <div class="photo">
-                <img src="assets/imges/conseils/<?= htmlspecialchars($cat['image']) ?>" alt="Conseils : <?= htmlspecialchars($cat['label']) ?>">
+          <?php
+            $media = !empty($cat['video']) || !empty($cat['image']);
+            $liste = $cat['conseils'];
+            $heros = $media ? array_slice($liste, 0, 3) : [];
+            $reste = $media ? array_slice($liste, 3) : $liste;
+            $carte = function (array $c) use ($decouperConseil): void {
+              [$resume, $action, $detail] = $decouperConseil((string) $c['contenu']); ?>
+              <li class="cv-card">
+                <h4><?= htmlspecialchars($c['titre']) ?></h4>
+                <?php if ($resume !== ''): ?><p class="cv-sum"><?= htmlspecialchars($resume) ?></p><?php endif; ?>
+                <?php if ($action !== ''): ?>
+                  <p class="cv-act"><span class="cv-act-ico" aria-hidden="true"><?= icon('target', 16) ?></span><span><strong>À essayer</strong><?= htmlspecialchars($action) ?></span></p>
+                <?php endif; ?>
+                <?php if ($detail !== ''): ?>
+                  <details class="cv-why"><summary>Pourquoi ce conseil ?</summary><p><?= htmlspecialchars($detail) ?></p></details>
+                <?php endif; ?>
+              </li>
+            <?php }; ?>
+          <?php if ($media): ?>
+            <div class="cv-hero">
+              <div class="cv-banner">
+                <?php if (!empty($cat['video'])): ?>
+                  <video class="photo-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"
+                         poster="assets/videos/conseils/<?= e($cat['video']) ?>.webp">
+                    <source src="assets/videos/conseils/<?= e($cat['video']) ?>.mp4" type="video/mp4">
+                  </video>
+                <?php else: ?>
+                  <img src="assets/imges/conseils/<?= htmlspecialchars($cat['image']) ?>" alt="Conseils : <?= htmlspecialchars($cat['label']) ?>">
+                <?php endif; ?>
               </div>
+              <ul class="cv-side">
+                <?php foreach ($heros as $c) { $carte($c); } ?>
+              </ul>
+            </div>
+          <?php endif; ?>
+          <ul class="cv-grid">
+            <?php foreach ($reste as $c) { $carte($c); } ?>
+            <?php if (!$cat['conseils']): ?>
+              <li class="cv-card"><p class="cv-sum">Pas encore de conseil dans cette catégorie.</p></li>
             <?php endif; ?>
-            <ul class="checks">
-              <?php foreach ($cat['conseils'] as $c): ?>
-                <li>
-                  <span class="tick"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  <span class="advice"><strong><?= htmlspecialchars($c['titre']) ?></strong><span><?= htmlspecialchars($c['contenu']) ?></span></span>
-                </li>
-              <?php endforeach; ?>
-              <?php if (!$cat['conseils']): ?>
-                <li><span class="advice"><span>Pas encore de conseil dans cette catégorie.</span></span></li>
-              <?php endif; ?>
-            </ul>
-          </div>
+          </ul>
           <?php if ($key === 'hydratation'): ?>
             <aside class="exo-inline exo-inline-eau" data-eau-mini data-goal="<?= (int) $eau['verres'] ?>" data-glass="250" data-user="<?= e($utilisateur) ?>" aria-label="Défi hydratation">
               <span class="mini-drop" aria-hidden="true"><?= icon('drop', 30) ?></span>
@@ -382,5 +453,6 @@ $etapes[] = [
 
     <p class="disclaimer">Ces conseils sont généraux et ne remplacent pas l’avis d’un professionnel de santé.</p>
   </div>
-  <script src="assets/JS/conseils-exercices.js?v=5" defer></script>
+  <script src="assets/JS/conseils-exercices.js?v=7" defer></script>
+  <script src="assets/JS/conseils-journal.js?v=1" defer></script>
 

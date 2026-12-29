@@ -1,0 +1,16 @@
+.form-field { display: grid; gap: 6px; margin-bottom: 19px; }
+.form-field label { font-weight: 720; }
+.form-field input, .form-field select, .form-field textarea {
+    width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid #c9d9ce;
+    border-radius: 9px; background: #fcfefc; color: var(--ink);
+}
+.form-field textarea { min-height: 140px; resize: vertical; }
+.form-field [aria-invalid="true"] { border-color: #b95148; }
+.form-hint, .field-error { font-size: 13px; color: var(--muted); }
+.field-error { color: var(--danger); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Contrôle de saisie : un seul message rouge sous chaque champ invalide (assets/JS/controle-saisie.js) */
+.ctl-error { display: block; margin: 6px 0 0; color: #d32f2f; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.ctl-error[hidden] { display: none; }
+.ctl-invalid:not([type="radio"]):not([type="checkbox"]) { border-color: #d32f2f !important; box-shadow: 0 0 0 3px #d32f2f1f; }

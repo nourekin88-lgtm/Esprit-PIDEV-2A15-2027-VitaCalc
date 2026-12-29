@@ -1,0 +1,129 @@
+body.vita-meals {
+    isolation: isolate;
+    background: var(--vitacalc-background);
+    color: var(--ink);
+    font: 15px/1.55 var(--sans);
+}
+
+.vita-meals .ambient-dots {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.meal-portal {
+    background: #ffffffdf;
+    border-bottom: 1px solid var(--line);
+}
+
+.meal-portal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding-block: 7px;
+}
+
+.meal-portal-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--green);
+    font-weight: 650;
+    font-size: .875rem;
+    transition: background var(--vitacalc-transition), color var(--vitacalc-transition);
+}
+
+.meal-portal-links a:hover,
+.meal-portal-links a[aria-current] { background: var(--mint); color: var(--pine); }
+
+.vita-meals .hero { background: #ffffff43; }
+.vita-meals .auth-main { background: transparent; }
+.vita-meals .hero-title { font-weight: 500; letter-spacing: -.015em; line-height: 1.08; }
+.vita-meals :is(.section-title, .detail-title, .page-title, .auth-title) { font-weight: 500; letter-spacing: -.015em; }
+.vita-meals .btn { font-weight: 700; transition: background var(--vitacalc-transition), border-color var(--vitacalc-transition), transform var(--vitacalc-transition); }
+.vita-meals .sidebar-nav-wrapper { background: linear-gradient(162deg, #fff 40%, #d9efda); color: var(--pine); border-right: 1px solid var(--line); }
+.vita-meals .sidebar-nav-wrapper :is(.logo-sub, .nav-label, .sidebar-nav a) { color: var(--muted); }
+.vita-meals .sidebar-nav-wrapper .sidebar-nav a:is(:hover, .active) { color: var(--pine); background: var(--mint); }
+.vita-meals .sidebar-nav-wrapper .navbar-logo { border-color: var(--line); }
+.vita-meals .sidebar-nav-wrapper .logo-card { box-shadow: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .vita-meals .recipe-card { transition: transform .3s cubic-bezier(.22, .61, .36, 1), box-shadow .3s ease, border-color .3s ease; }
+    .vita-meals .recipe-card:hover { box-shadow: 0 14px 30px #193c2d24; border-color: #cfe3d6; }
+    .vita-meals .recipe-card .cover img { transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .vita-meals .recipe-card:hover, .vita-meals .recipe-card:hover .cover img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vita-meals .btn, .vita-meals .meal-portal-links a, .vita-meals .recipe-card { transition: none; }
+}
+
+@media print {
+    .meal-portal, .vita-meals .ambient-dots { display: none; }
+}
+
+/* Barre latérale VitaCalc dans le module repas */
+.vita-meals { --ms-w: 242px; }
+.meal-side {
+    position: fixed; inset: 0 auto 0 0; z-index: 1040; width: var(--ms-w);
+    display: flex; flex-direction: column; gap: 28px; overflow: auto;
+    border-right: 1px solid #c5dfc9; background: linear-gradient(162deg, #fff 40%, #d9efda);
+    padding: 24px 18px 18px;
+}
+.meal-side-brand { display: flex; justify-content: center; height: 72px; overflow: hidden; flex-shrink: 0; }
+.meal-side-brand img { width: 100%; height: 100%; object-fit: cover; }
+.meal-side-nav, .meal-side-bottom { display: grid; gap: 7px; }
+.meal-side-bottom { margin-top: auto; border-top: 1px solid #dce9de; padding-top: 13px; }
+.meal-side-label { margin: 0 0 5px 12px; color: #5b7364; font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.ms-link {
+    display: flex; gap: 11px; align-items: center; width: 100%; padding: 8px 10px;
+    border: 1px solid transparent; border-radius: 10px; background: transparent;
+    color: #435c4e; text-align: left; font-size: 14px; font-weight: 630; text-decoration: none;
+}
+.ms-link span:last-child { flex: 1; }
+.ms-ico { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 9px; background: #edf5ed; color: #245a41; }
+.ms-link:hover { background: #edf5ec; color: #1c6349; }
+.ms-link.active { border-color: #d6e8db; background: #dfefe3; color: #174e36; }
+.ms-link.active .ms-ico { background: #cce7d4; color: #164c33; }
+.ms-group { position: relative; }
+.ms-group .ms-link { padding-right: 38px; }
+.ms-sub > summary {
+    position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 8px;
+    list-style: none; cursor: pointer; display: grid; place-items: center;
+}
+.ms-sub > summary::-webkit-details-marker { display: none; }
+.ms-sub > summary::after {
+    content: ""; width: 7px; height: 7px; border-right: 2px solid #245a41; border-bottom: 2px solid #245a41;
+    transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s;
+}
+.ms-sub[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.ms-sub > summary:hover { background: #cce7d4; }
+.ms-sub-list { display: grid; gap: 2px; margin: 4px 0 4px 24px; padding-left: 12px; border-left: 2px solid #cfe5d3; }
+.ms-sublink {
+    display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 8px;
+    color: #435c4e; font-size: 13.5px; font-weight: 600; text-decoration: none;
+}
+.ms-sublink:hover { background: #edf5ec; color: #1c6349; }
+.ms-sublink.active { background: #dfefe3; color: #174e36; }
+.ms-count { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 50px; background: #1c6349; color: #fff; font-size: .7rem; text-align: center; }
+.meal-workspace { margin-left: var(--ms-w); min-height: 100vh; overflow-x: clip; }
+.vita-meals .ambient-dots { inset: 0 0 0 var(--ms-w); width: calc(100% - var(--ms-w)); }
+@media (max-width: 991.98px) {
+    .meal-side { position: static; width: auto; border-right: 0; border-bottom: 1px solid #c5dfc9; gap: 14px; padding: 14px 16px; }
+    .meal-side-brand { display: none; }
+    .meal-side-bottom { display: none; }
+    .meal-side-nav > .ms-link:not(.active), .meal-side-label { display: none; }
+    .meal-side-nav > .ms-link:not(.active) ~ .ms-link { display: none; }
+    .meal-workspace { margin-left: 0; }
+    .vita-meals .ambient-dots { inset: 0; width: 100%; }
+}
+.vita-nav .navbar-toggler { display: none; }

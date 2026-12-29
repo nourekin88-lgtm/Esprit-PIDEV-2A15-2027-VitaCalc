@@ -1,0 +1,14 @@
+/* Format compact : les blocs ajoutés dans la version finale prennent moins de hauteur. Aucun contenu retiré. */
+body .shop-hero-media { min-height: 160px; }
+body .shop-cat { min-height: 64px; }
+body .shop-photo { aspect-ratio: auto; height: 130px; }
+body .shop-photo .module-product-img { object-fit: contain; }
+body .hm-rail { gap: 10px; margin-top: 14px; }
+body .hm-tile { aspect-ratio: auto; height: 110px; min-height: 0; }
+body .rg-hero-copy { padding: 18px 22px; gap: 8px; }
+body .rg-hero h1 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+body .rg-hero-media { min-height: 180px; }
+body .rg-collage { inset: 10px 10px 10px 0; gap: 6px; }
+body .rg-steps img { aspect-ratio: auto; height: 70px; }
+body .plan-hero, body .detail-hero { aspect-ratio: auto; height: 130px; margin-bottom: 10px; }
+body .goal-picture { min-height: 80px; }

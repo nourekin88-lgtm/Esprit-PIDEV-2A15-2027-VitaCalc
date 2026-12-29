@@ -1,0 +1,17 @@
+/* Sous-menu « Préparation des repas » */
+.nav-group { position: relative; }
+.nav-group .nav-link { padding-right: 38px; }
+.nav-sub > summary { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 8px; list-style: none; cursor: pointer; display: grid; place-items: center; }
+.nav-sub > summary::-webkit-details-marker { display: none; }
+.nav-sub > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid #245a41; border-bottom: 2px solid #245a41; transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s; }
+.nav-sub[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.nav-sub > summary:hover { background: #cce7d4; }
+.nav-sub-list { display: grid; gap: 2px; margin: 4px 0 4px 24px; padding-left: 12px; border-left: 2px solid #cfe5d3; }
+.nav-sub-list a { padding: 6px 10px; border-radius: 8px; color: #435c4e; font-size: 13.5px; font-weight: 600; }
+.nav-sub-list a:hover { background: #edf5ec; color: var(--pine); }
+
+
+/* Défilement doux vers les parties de page */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

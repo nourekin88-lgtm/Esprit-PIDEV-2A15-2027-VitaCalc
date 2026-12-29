@@ -1,0 +1,75 @@
+.vita-module { min-width: 0; }
+.vita-module .module-intro {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); overflow: hidden;
+    min-height: clamp(290px, 27vw, 380px); background: linear-gradient(115deg, #f8fcf5, var(--mint));
+    border: 1px solid var(--line); border-radius: 19px; box-shadow: 0 8px 28px #21483518;
+}
+.vita-module .module-intro-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(24px, 4vw, 54px); gap: 13px; }
+.vita-module .module-intro h1 { font: 500 clamp(2.12rem, 4.08vw, 3.64rem)/1.04 var(--display); color: var(--pine); letter-spacing: -.035em; }
+.vita-module .module-intro p { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem); max-width: 37ch; }
+.vita-module .module-intro .form-actions { margin-top: 6px; }
+.vita-module .module-intro-image { align-self: stretch; display: block; width: 100%; height: 100%; object-fit: cover; }
+.vita-module .module-section { margin-top: clamp(24px, 3.5vw, 40px); scroll-margin-top: 90px; }
+.vita-module .module-section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 11px; margin-bottom: 15px; }
+.vita-module .module-search { width: min(300px, 100%); }
+.vita-module .module-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.vita-module .module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); gap: clamp(12px, 2vw, 20px); }
+.vita-module .module-grid-programmes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+.vita-module .module-card {
+    display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 10px; padding: clamp(15px, 2vw, 23px);
+    border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 3px 15px #2148350e;
+    transition: transform var(--vitacalc-transition), box-shadow var(--vitacalc-transition);
+}
+.vita-module .module-card:hover { transform: translateY(-3px); box-shadow: 0 11px 24px #21483521; }
+.vita-module .module-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.vita-module .module-card h3 { font: 500 clamp(1.12rem, 1.6vw, 1.44rem)/1.1 var(--display); color: var(--pine); overflow-wrap: anywhere; }
+.vita-module .module-card p { color: var(--muted); overflow-wrap: anywhere; }
+.vita-module .module-chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 10px; background: var(--mint); color: var(--green); font-weight: 700; font-size: .81rem; }
+.vita-module .module-chip-out { color: var(--danger); background: #fcf0ed; }
+.vita-module .module-card .module-price { margin-top: auto; padding-top: 4px; color: var(--pine); font-size: 1.16rem; font-weight: 750; }
+.vita-module .module-cart-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.vita-module .module-cart-form .form-field { margin: 0; width: 76px; font-weight: 650; }
+.vita-module .module-cart-form input { padding-inline: 8px; }
+.vita-module .module-programme { overflow: hidden; gap: 0; padding: 0; }
+.vita-module .module-programme > img { display: block; width: 100%; height: clamp(150px, 18vw, 220px); object-fit: cover; }
+.vita-module .module-programme-body { display: grid; gap: 10px; padding: clamp(15px, 2vw, 24px); }
+.vita-module .module-programme-body > .button { justify-self: start; }
+.vita-module .module-duration { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); }
+.vita-module .module-programme-stats, .vita-module .module-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.vita-module .module-programme-stats { padding: 12px 0; margin: 2px 0 0; border-top: 1px solid var(--line); }
+.vita-module :is(.module-programme-stats, .module-stats) dt { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.vita-module :is(.module-programme-stats, .module-stats) dd { margin: 2px 0 0; color: var(--pine); font-weight: 750; }
+.vita-module .module-stats > div { padding: clamp(10px, 2.2vw, 20px); border-radius: 13px; border: 1px solid var(--line); background: var(--panel); }
+.vita-module .module-stats dd { font-size: clamp(0.92rem, 2.24vw, 1.6rem); line-height: 1.2; }
+.vita-module .module-table { overflow-x: auto; min-width: 0; }
+.vita-module .module-table td, .vita-module .module-table tbody th { overflow-wrap: anywhere; }
+.vita-module .module-checkout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-top: 1px solid var(--line); background: var(--mint); }
+.vita-module .module-checkout strong { margin-left: 10px; color: var(--pine); }
+.vita-module .module-admin-grid { display: grid; grid-template-columns: minmax(245px, .85fr) minmax(0, 1.15fr); gap: 16px; align-items: start; margin-top: 18px; }
+.vita-module .module-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 13px; }
+.vita-module .module-table-heading { padding: 14px 17px; font: 500 1.4rem/1.15 var(--display); color: var(--pine); }
+.vita-module .module-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vita-module [hidden] { display: none !important; }
+@media (max-width: 1080px) { .vita-module .module-admin-grid { grid-template-columns: 1fr; } }
+@media (max-width: 650px) {
+    .vita-module .module-intro { grid-template-columns: 1fr; }
+    .vita-module .module-intro-image { height: clamp(155px, 40vw, 240px); }
+    .vita-module .module-form-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .vita-module .module-card { transition: none; } .vita-module .module-card:hover { transform: none; } }
+
+/* Mini Shop : illustration du produit en haut de la carte (voir Showcase::productImage) */
+.vita-module .module-product-img {
+    --pad: clamp(15px, 2vw, 23px);
+    display: block; width: calc(100% + 2 * var(--pad)); max-width: none; height: auto; aspect-ratio: 850 / 550; object-fit: cover;
+    margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 4px; border-radius: 15px 15px 0 0;
+}
+
+/* Détails secondaires sous une valeur de tableau (annuaire, commandes) */
+.user-meta { display: block; margin-top: 2px; color: var(--muted); font-size: .78rem; font-weight: 500; }
+.module-chip-low { color: #8a5a00; background: #fff4d6; }
+
+.user-table th, .user-table td, .admin-orders th, .admin-orders td { padding: 10px 12px; }
+.user-table thead th, .admin-orders thead th { white-space: nowrap; }
+.user-table tbody th, .admin-orders tbody th { width: auto; }
+.user-table .module-chip { white-space: nowrap; }

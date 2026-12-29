@@ -1,0 +1,102 @@
+.login-panel h1 { margin: 12px 0 8px; font-size: clamp(1.6rem, 2.72vw, 2.28rem); }
+.login-panel { max-width: 500px; margin: 24px auto 0; }
+.login-panel > p:first-of-type { margin-bottom: 19px; }
+.login-panel .back-link { margin: 20px 0 0; }
+
+.account-stage {
+    display: grid;
+    justify-items: center;
+    align-items: start;
+    position: relative;
+    isolation: isolate;
+    min-height: min(670px, 72vh);
+    padding: clamp(16px, 3vw, 42px) 8px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+.account-preview {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .55;
+    filter: blur(10px);
+    pointer-events: none;
+}
+.account-preview-hero { background: #183a2a url('../imges/entrainement.webp') center/cover; }
+.account-preview-heading { font: 500 clamp(2rem, 4vw, 3.36rem)/1.02 var(--display); color: white; }
+.account-preview-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+.account-preview-panels div { height: 160px; border-radius: 16px; background: white; }
+.account-card {
+    width: min(100%, 450px);
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+    box-shadow: 0 15px 40px #183a2a24;
+}
+.account-card > .back-link { margin: 0 0 15px; font-size: 13px; }
+.account-card > h1 { color: var(--pine); }
+.account-card > p { margin: 7px 0 18px; color: var(--muted); }
+.account-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 18px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--mint);
+}
+.account-tabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 5px;
+    border-radius: inherit;
+    font-size: 14px;
+    font-weight: 690;
+}
+.account-tabs a[aria-current] { background: var(--green); color: #fff; }
+.account-tabs a:not([aria-current]):hover { background: #cfe7d5; }
+.account-card .form-field { margin-bottom: 13px; min-width: 0; }
+.account-card .form-field label span { color: var(--muted); font-weight: 400; }
+.account-name { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.account-password { position: relative; }
+.account-password input { padding-right: 44px; }
+.account-password-toggle {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 7px;
+    color: var(--green);
+    background: transparent;
+}
+.account-password-toggle:hover { background: var(--mint); }
+.account-strength { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.account-strength i { height: 3px; border-radius: 3px; background: var(--line); }
+.account-strength i.is-met { background: var(--green); }
+.account-password-rules { margin: 0; padding-left: 17px; color: var(--muted); font-size: 13px; }
+.account-password-rules .is-met { color: var(--green); font-weight: 700; }
+.account-submit { width: 100%; margin-top: 4px; }
+.account-camera-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0;
+    color: var(--muted);
+    font-size: .83rem;
+}
+.account-camera-consent[hidden] { display: none; }
+.account-camera-consent input {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: var(--green);
+}
+.account-card .account-alternate { margin: 14px 0 0; text-align: center; font-size: 14px; }
+.account-alternate a, .account-admin { color: var(--green); font-weight: 650; }
+.account-card .account-admin { display: block; margin-top: 12px; text-align: center; font-size: 13px; }
+.account-alternate a:hover, .account-admin:hover { text-decoration: underline; }

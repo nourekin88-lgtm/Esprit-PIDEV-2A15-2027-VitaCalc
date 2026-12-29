@@ -1,0 +1,55 @@
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/poppins-400.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/poppins-500.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("../fonts/poppins-700.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-400.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/inter-500.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-600.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-700.woff") format("woff"); }
+
+:root {
+    color-scheme: light;
+    --pine: #183a2a;
+    --ink: #172d23;
+    --muted: #536b5e;
+    --green: #1c6349;
+    --mint: #e3f1e7;
+    --line: #dce7dd;
+    --panel: #fff;
+    --danger: #a13731;
+    --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+    --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --vitacalc-background: radial-gradient(ellipse at 90% 3%, #acd9a5 0, transparent 55%),
+        linear-gradient(145deg, #e3f3dd 3%, #c6e6c2 53%, #eaf6e8 100%);
+    --vitacalc-transition: .16s ease;
+    --page-h: 100vh;
+}
+
+/* Affichage à l'échelle réelle : plus de zoom global (les textes et icônes restent à taille normale). */
+:root { --page-h: 100vh; }
+
+/* Boutons animés au survol */
+body :is(.btn, .btn-outline, .button, .button-primary, .button-secondary, .button-light, .button-danger,
+         .icon-button, .pill, .fav-btn, .event-official-link, .detail-official, .detail-back, .back-link, .text-link,
+         button[type="submit"]) {
+    transition: transform .22s cubic-bezier(.22, .61, .36, 1), box-shadow .22s ease,
+                background-color .2s ease, border-color .2s ease, color .2s ease, filter .2s ease;
+    will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+    body :is(.btn, .btn-outline, .button, .button-primary, .button-secondary, .button-light, .button-danger,
+             .icon-button, .pill, .fav-btn, .event-official-link, .detail-official, button[type="submit"]):not(:disabled):hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 10px 22px #183a2a30;
+        filter: brightness(1.05);
+    }
+    body :is(.detail-back, .back-link, .text-link):hover { transform: translateX(-3px); }
+}
+body :is(.btn, .btn-outline, .button, .button-primary, .button-secondary, .button-light, .button-danger,
+         .icon-button, .pill, .fav-btn, button[type="submit"]):not(:disabled):active {
+    transform: translateY(0) scale(.96);
+    box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    body :is(.btn, .btn-outline, .button, .button-primary, .button-secondary, .button-light, .button-danger,
+             .icon-button, .pill, .fav-btn, button[type="submit"]):hover { transform: none; }
+}
